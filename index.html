@@ -602,7 +602,7 @@ input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border-radius
 
         // Candidat
         var tdCand = document.createElement('td');
-        var genderSymbol = l.sexe === 'F' ? ' \u2640' : l.sexe === 'M' ? ' \u2642' : '';
+        var genderSymbol = l.genre === 'Femme' ? ' \u2640' : l.genre === 'Homme' ? ' \u2642' : '';
         tdCand.textContent = (l.prenom || '') + ' ' + (l.nom || '') + genderSymbol;
         tr.appendChild(tdCand);
 
@@ -1455,7 +1455,7 @@ input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border-radius
     geoLayer.setStyle(getStyle);
   }
   if (urlState.q && currentMode === 'thematique') {
-    applyThematicQuery(urlState.q);
+    applyThematicQuery(urlState.q).then(function() { renderCmdThematique(); });
   }
   if (urlState.commune) {
     var urlLayer = layerByCode[urlState.commune];

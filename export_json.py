@@ -60,7 +60,7 @@ def main():
             "genre": genre,
             "nuance": code_nuance,
             "nuance_label": nuance_politique,
-            "famille": NUANCE_TO_FAMILLE.get(code_nuance, "Divers"),
+            "famille": NUANCE_TO_FAMILLE.get(code_nuance) if code_nuance else None,
             "nom_liste": nom_liste,
             "panneau": num_panneau,
             "pdf_id": pdf_id,
@@ -70,7 +70,7 @@ def main():
 
         if is_sortant and nuance_2020:
             candidat["nuance_2020"] = nuance_2020
-            candidat["famille_2020"] = NUANCE_TO_FAMILLE.get(nuance_2020, "Divers")
+            candidat["famille_2020"] = NUANCE_TO_FAMILLE.get(nuance_2020)
 
         communes[code_insee]["listes"].append(candidat)
 
