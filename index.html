@@ -361,7 +361,62 @@ input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border-radius
 
     return { fillColor: color, fillOpacity: fillOpacity, weight: 0.2, color: '#222', opacity: 0.5, dashArray: null };
   }
-  function getStyleThematique(feature, code, c) { return STYLE_NO_DATA; }
+  // --- Mode 3: Thématique ---
+  var THEMATIC_SCALE = [
+    { threshold: 1, color: '#2196F3' },
+    { threshold: 3, color: '#4caf50' },
+    { threshold: 5, color: '#FFEB3B' },
+    { threshold: 10, color: '#FF9800' },
+    { threshold: 20, color: '#f44336' }
+  ];
+
+  function computeThematicHeatmap(query) {
+    thematicCache = {};
+    if (!pfData || !query) return;
+    var keywords;
+    if (themes[query]) {
+      keywords = themes[query];
+    } else {
+      keywords = [query];
+    }
+    var lowerKeywords = keywords.map(function(k) { return k.toLowerCase(); });
+
+    for (var code in candidats) {
+      var c = candidats[code];
+      if (!c.listes) continue;
+      var count = 0;
+      for (var i = 0; i < c.listes.length; i++) {
+        var pid = c.listes[i].pdf_id;
+        if (!pid || !pfData[pid]) continue;
+        var text = pfData[pid].toLowerCase();
+        for (var j = 0; j < lowerKeywords.length; j++) {
+          var kw = lowerKeywords[j];
+          var idx = 0;
+          while ((idx = text.indexOf(kw, idx)) !== -1) {
+            count++;
+            idx += kw.length;
+          }
+        }
+      }
+      if (count > 0) thematicCache[code] = count;
+    }
+  }
+
+  function getStyleThematique(feature, code, c) {
+    if (!thematicQuery) return STYLE_NO_DATA;
+    var hasPf = false;
+    if (c.listes) {
+      for (var i = 0; i < c.listes.length; i++) {
+        if (c.listes[i].has_pf) { hasPf = true; break; }
+      }
+    }
+    if (!hasPf) return { fillColor: '#2a2a3e', fillOpacity: 0.5, weight: 0.3, color: '#111', opacity: 0.5, dashArray: '2 4' };
+    var mentions = thematicCache[code] || 0;
+    if (mentions === 0) return { fillColor: '#1a1a2e', fillOpacity: 0.6, weight: 0.3, color: '#111', opacity: 0.5, dashArray: null };
+    var color = getThresholdColor(mentions, THEMATIC_SCALE);
+    return { fillColor: color, fillOpacity: 0.7, weight: 0.3, color: '#111', opacity: 0.5, dashArray: null };
+  }
+
   function getStyleCompetitivite(feature, code, c) { return STYLE_NO_DATA; }
   function getStyleCouverture(feature, code, c) { return STYLE_NO_DATA; }
 
@@ -377,7 +432,11 @@ input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border-radius
     if (sortant.famille) label += ' (' + sortant.famille + ')';
     return { name: c.n, metric: label };
   }
-  function getTooltipThematique(code, c) { return { name: c.n, metric: '' }; }
+  function getTooltipThematique(code, c) {
+    if (!thematicQuery) return { name: c.n, metric: 'Sélectionnez un thème' };
+    var mentions = thematicCache[code] || 0;
+    return { name: c.n, metric: mentions + ' mention' + (mentions !== 1 ? 's' : '') };
+  }
   function getTooltipCompetitivite(code, c) { return { name: c.n, metric: '' }; }
   function getTooltipCouverture(code, c) { return { name: c.n, metric: '' }; }
 
@@ -639,7 +698,108 @@ input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border-radius
 
     container.appendChild(legendSection);
   }
-  function renderCmdThematique() { document.getElementById('cmd-content').textContent = 'Mode Th\u00e9matique (TODO)'; }
+  function renderCmdThematique() {
+    var container = document.getElementById('cmd-content');
+    container.textContent = '';
+
+    // Coverage note
+    var noteSection = document.createElement('div');
+    noteSection.className = 'cmd-section';
+    var note = document.createElement('div');
+    note.className = 'detail-missing';
+    note.textContent = '~1 169 communes avec texte exploitable';
+    noteSection.appendChild(note);
+    container.appendChild(noteSection);
+
+    // Search section
+    var searchSection = document.createElement('div');
+    searchSection.className = 'cmd-section';
+
+    var searchTitle = document.createElement('div');
+    searchTitle.className = 'cmd-section-title';
+    searchTitle.textContent = 'Recherche thématique';
+    searchSection.appendChild(searchTitle);
+
+    var themeInput = document.createElement('input');
+    themeInput.type = 'text';
+    themeInput.placeholder = 'Rechercher un mot-clé...';
+    themeInput.value = thematicQuery || '';
+    themeInput.style.cssText = 'width:100%;padding:7px 12px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.08);border-radius:6px;color:#e2e4e9;font-size:13px;outline:none;margin-bottom:8px;';
+    var debounceTimer = null;
+    themeInput.addEventListener('input', function() {
+      var val = themeInput.value.trim();
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(function() { applyThematicQuery(val); }, 300);
+    });
+    searchSection.appendChild(themeInput);
+
+    // Theme pills
+    var pills = document.createElement('div');
+    pills.className = 'filter-pills';
+    for (var key in themes) {
+      (function(k) {
+        var pill = document.createElement('button');
+        pill.className = 'filter-pill' + (thematicQuery === k ? ' active' : '');
+        pill.textContent = k.charAt(0).toUpperCase() + k.slice(1);
+        if (thematicQuery === k) { pill.style.borderColor = '#4ecdc4'; pill.style.color = '#fff'; }
+        pill.addEventListener('click', function() {
+          var newQ = thematicQuery === k ? '' : k;
+          themeInput.value = newQ;
+          applyThematicQuery(newQ);
+        });
+        pills.appendChild(pill);
+      })(key);
+    }
+    searchSection.appendChild(pills);
+    container.appendChild(searchSection);
+
+    // Legend
+    var legendSection = document.createElement('div');
+    legendSection.className = 'cmd-section';
+    var legendTitle = document.createElement('div');
+    legendTitle.className = 'cmd-section-title';
+    legendTitle.textContent = 'Légende';
+    legendSection.appendChild(legendTitle);
+
+    var legendEntries = [
+      { color: '#2196F3', label: '1-2 mentions' },
+      { color: '#4caf50', label: '3-4 mentions' },
+      { color: '#FFEB3B', label: '5-9 mentions' },
+      { color: '#FF9800', label: '10-19 mentions' },
+      { color: '#f44336', label: '20+ mentions' }
+    ];
+    legendEntries.forEach(function(entry) {
+      var row = document.createElement('div');
+      row.className = 'legend-row';
+      var swatch = document.createElement('div');
+      swatch.className = 'legend-swatch';
+      swatch.style.background = entry.color;
+      row.appendChild(swatch);
+      var lbl = document.createElement('span');
+      lbl.textContent = entry.label;
+      row.appendChild(lbl);
+      legendSection.appendChild(row);
+    });
+    container.appendChild(legendSection);
+  }
+
+  async function applyThematicQuery(val) {
+    thematicQuery = val || null;
+    if (thematicQuery && !pfData) {
+      await pfLoading;
+    }
+    computeThematicHeatmap(thematicQuery);
+    geoLayer.setStyle(getStyle);
+    updateBottomBar();
+    // Update URL with q param
+    var params = new URLSearchParams(window.location.search);
+    if (thematicQuery) params.set('q', thematicQuery);
+    else params.delete('q');
+    if (currentMode !== 'politique') params.set('mode', currentMode);
+    var qs = params.toString();
+    history.replaceState(null, '', window.location.pathname + (qs ? '?' + qs : '') + window.location.hash);
+  }
+
   function renderCmdCompetitivite() { document.getElementById('cmd-content').textContent = 'Mode Comp\u00e9titivit\u00e9 (TODO)'; }
   function renderCmdCouverture() { document.getElementById('cmd-content').textContent = 'Mode Couverture (TODO)'; }
 
@@ -666,6 +826,18 @@ input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border-radius
         if (sortant.famille && sortant.famille_2020 && sortant.famille !== sortant.famille_2020) nbChangements++;
       }
       el.textContent = nbSortants + ' sortants \u00b7 ' + nbChangements + ' changements de famille \u00b7 ' + nbOuvertes + ' communes ouvertes';
+    } else if (currentMode === 'thematique') {
+      if (!thematicQuery) {
+        el.textContent = 'Sélectionnez un thème';
+      } else {
+        var nbMentionCommunes = 0;
+        var totalMentions = 0;
+        for (var code in thematicCache) {
+          nbMentionCommunes++;
+          totalMentions += thematicCache[code];
+        }
+        el.textContent = nbMentionCommunes + ' communes avec mentions \u00b7 ' + totalMentions + ' mentions totales \u00b7 Recherche : \u2018' + thematicQuery + '\u2019';
+      }
     } else {
       el.textContent = Object.keys(candidats).length + ' communes';
     }
@@ -878,6 +1050,9 @@ input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border-radius
   if (urlState.filter) {
     activeFilter = urlState.filter;
     geoLayer.setStyle(getStyle);
+  }
+  if (urlState.q && currentMode === 'thematique') {
+    applyThematicQuery(urlState.q);
   }
   if (urlState.commune) {
     var urlLayer = layerByCode[urlState.commune];
