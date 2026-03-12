@@ -98,6 +98,15 @@ input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border-radius
 .detail-kv-value { color: #e2e4e9; font-weight: 500; }
 .detail-warning { font-size: 11px; color: #e8913a; margin-top: 4px; padding: 6px 8px; background: rgba(232,145,58,0.06); border-radius: 4px; }
 .detail-missing { font-size: 11px; color: #555; font-style: italic; }
+.detail-candidates-table { width: 100%; font-size: 12px; border-collapse: collapse; }
+.detail-candidates-table th { text-align: left; color: #555; font-weight: 600; padding: 4px 6px; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; }
+.detail-candidates-table td { padding: 5px 6px; color: #b0b3ba; border-bottom: 1px solid rgba(255,255,255,0.03); }
+.detail-candidates-table tr.sortant { background: rgba(78,205,196,0.08); }
+.detail-pf-text { font-size: 12px; line-height: 1.6; color: #b0b3ba; padding: 10px; background: rgba(255,255,255,0.03); border-radius: 6px; max-height: 200px; overflow-y: auto; white-space: pre-wrap; }
+.detail-pf-expand { color: #4ecdc4; cursor: pointer; font-size: 12px; margin-top: 4px; }
+.detail-pf-loading { color: #555; font-style: italic; font-size: 12px; }
+.detail-pdf-link { color: #4ecdc4; text-decoration: none; }
+.detail-pdf-link:hover { text-decoration: underline; }
 
 /* --- Loading --- */
 #loading { position: fixed; inset: 0; z-index: 2000; background: #0a0b10; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; }
@@ -527,9 +536,223 @@ input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border-radius
     infoPanel.style.display = 'block';
   }
 
-  // --- Detail panel (stub) ---
+  // --- Detail panel ---
   function openDetail(code) {
-    document.getElementById('detail-content').textContent = 'Detail for ' + code + ' (TODO)';
+    var c = candidats[code];
+    if (!c) return;
+    var content = document.getElementById('detail-content');
+    content.textContent = '';
+
+    // --- Header section ---
+    var headerSection = document.createElement('div');
+    headerSection.className = 'detail-section';
+    var nameEl = document.createElement('div');
+    nameEl.className = 'detail-header-name';
+    nameEl.textContent = c.n;
+    headerSection.appendChild(nameEl);
+    var subEl = document.createElement('div');
+    subEl.className = 'detail-header-sub';
+    subEl.textContent = 'INSEE ' + code + ' \u2014 ' + (c.dep_nom || '');
+    headerSection.appendChild(subEl);
+
+    // Sortant badge
+    var sortant = getSortantInfo(c);
+    if (sortant) {
+      var badge = document.createElement('div');
+      badge.className = 'detail-badge';
+      badge.style.marginTop = '8px';
+      var badgeColor = FAMILLE_COLOR[sortant.famille_2020] || '#9E9E9E';
+      badge.style.background = badgeColor;
+      badge.style.color = '#fff';
+      badge.textContent = 'Sortant : ' + sortant.prenom + ' ' + sortant.nom + (sortant.nuance_2020 ? ' (' + sortant.nuance_2020 + ')' : '');
+      headerSection.appendChild(badge);
+    }
+    content.appendChild(headerSection);
+
+    // --- Candidates table section ---
+    var tableSection = document.createElement('div');
+    tableSection.className = 'detail-section';
+    var tableTitle = document.createElement('div');
+    tableTitle.className = 'cmd-section-title';
+    tableTitle.textContent = 'Candidats (' + c.nb + ' liste' + (c.nb !== 1 ? 's' : '') + ')';
+    tableSection.appendChild(tableTitle);
+
+    var table = document.createElement('table');
+    table.className = 'detail-candidates-table';
+    var thead = document.createElement('thead');
+    var headerRow = document.createElement('tr');
+    ['#', 'Candidat', 'Nuance', 'Liste', 'PDF'].forEach(function(h) {
+      var th = document.createElement('th');
+      th.textContent = h;
+      headerRow.appendChild(th);
+    });
+    thead.appendChild(headerRow);
+    table.appendChild(thead);
+
+    var tbody = document.createElement('tbody');
+    if (c.listes) {
+      c.listes.forEach(function(l) {
+        var tr = document.createElement('tr');
+        if (l.is_sortant) tr.className = 'sortant';
+
+        // # (panneau)
+        var tdNum = document.createElement('td');
+        tdNum.textContent = l.panneau || '';
+        tr.appendChild(tdNum);
+
+        // Candidat
+        var tdCand = document.createElement('td');
+        var genderSymbol = l.sexe === 'F' ? ' \u2640' : l.sexe === 'M' ? ' \u2642' : '';
+        tdCand.textContent = (l.prenom || '') + ' ' + (l.nom || '') + genderSymbol;
+        tr.appendChild(tdCand);
+
+        // Nuance
+        var tdNuance = document.createElement('td');
+        if (l.nuance) {
+          var nuanceSwatch = document.createElement('span');
+          nuanceSwatch.style.cssText = 'display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px;background:' + (FAMILLE_COLOR[l.famille] || '#9E9E9E');
+          tdNuance.appendChild(nuanceSwatch);
+          tdNuance.appendChild(document.createTextNode(l.nuance));
+        }
+        tr.appendChild(tdNuance);
+
+        // Liste
+        var tdListe = document.createElement('td');
+        if (l.nom_liste) {
+          var listeSpan = document.createElement('span');
+          listeSpan.style.cssText = 'display:inline-block;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle;';
+          listeSpan.title = l.nom_liste;
+          listeSpan.textContent = l.nom_liste;
+          tdListe.appendChild(listeSpan);
+        }
+        tr.appendChild(tdListe);
+
+        // PDF
+        var tdPdf = document.createElement('td');
+        if (l.pdf_id) {
+          var pdfLink = document.createElement('a');
+          pdfLink.href = 'data/pdfs/' + l.pdf_id + '.pdf';
+          pdfLink.target = '_blank';
+          pdfLink.className = 'detail-pdf-link';
+          pdfLink.textContent = 'PDF';
+          tdPdf.appendChild(pdfLink);
+        }
+        tr.appendChild(tdPdf);
+
+        tbody.appendChild(tr);
+      });
+    }
+    table.appendChild(tbody);
+    tableSection.appendChild(table);
+    content.appendChild(tableSection);
+
+    // --- Profession de foi section ---
+    var pfSection = document.createElement('div');
+    pfSection.className = 'detail-section';
+    var pfTitle = document.createElement('div');
+    pfTitle.className = 'cmd-section-title';
+    pfTitle.textContent = 'Profession de foi';
+    pfSection.appendChild(pfTitle);
+
+    var pfCandidate = null;
+    if (c.listes) {
+      for (var i = 0; i < c.listes.length; i++) {
+        if (c.listes[i].has_pf) { pfCandidate = c.listes[i]; break; }
+      }
+    }
+
+    if (!pfCandidate) {
+      var noPf = document.createElement('div');
+      noPf.className = 'detail-missing';
+      noPf.textContent = 'Pas de profession de foi';
+      pfSection.appendChild(noPf);
+    } else if (!pfData) {
+      var loadingPf = document.createElement('div');
+      loadingPf.className = 'detail-pf-loading';
+      loadingPf.textContent = 'Chargement des textes en cours...';
+      pfSection.appendChild(loadingPf);
+    } else {
+      var pfText = pfCandidate.pdf_id ? pfData[pfCandidate.pdf_id] : null;
+      if (!pfText) {
+        var scanOnly = document.createElement('div');
+        scanOnly.className = 'detail-missing';
+        scanOnly.textContent = 'PDF scann\u00e9 \u2014 pas de texte exploitable';
+        pfSection.appendChild(scanOnly);
+      } else {
+        var pfContainer = document.createElement('div');
+        var truncated = pfText.length > 500;
+        var pfDiv = document.createElement('div');
+        pfDiv.className = 'detail-pf-text';
+        pfDiv.textContent = truncated ? pfText.substring(0, 500) + '...' : pfText;
+        pfContainer.appendChild(pfDiv);
+
+        if (truncated) {
+          var expandBtn = document.createElement('div');
+          expandBtn.className = 'detail-pf-expand';
+          expandBtn.textContent = 'Voir tout';
+          var expanded = false;
+          expandBtn.addEventListener('click', (function(fullText, pfDivRef, btnRef) {
+            return function() {
+              expanded = !expanded;
+              pfDivRef.textContent = expanded ? fullText : fullText.substring(0, 500) + '...';
+              btnRef.textContent = expanded ? 'R\u00e9duire' : 'Voir tout';
+            };
+          })(pfText, pfDiv, expandBtn));
+          pfContainer.appendChild(expandBtn);
+        }
+        pfSection.appendChild(pfContainer);
+      }
+    }
+    content.appendChild(pfSection);
+
+    // --- Stats section ---
+    var statsSection = document.createElement('div');
+    statsSection.className = 'detail-section';
+    var statsTitle = document.createElement('div');
+    statsTitle.className = 'cmd-section-title';
+    statsTitle.textContent = 'Statistiques';
+    statsSection.appendChild(statsTitle);
+
+    var kvListes = document.createElement('div');
+    kvListes.className = 'detail-kv';
+    var kvListesLabel = document.createElement('span');
+    kvListesLabel.className = 'detail-kv-label';
+    kvListesLabel.textContent = 'Listes en comp\u00e9tition';
+    kvListes.appendChild(kvListesLabel);
+    var kvListesValue = document.createElement('span');
+    kvListesValue.className = 'detail-kv-value';
+    kvListesValue.textContent = c.nb;
+    kvListes.appendChild(kvListesValue);
+    statsSection.appendChild(kvListes);
+
+    // Familles en lice
+    var kvFamilles = document.createElement('div');
+    kvFamilles.className = 'detail-kv';
+    var kvFamillesLabel = document.createElement('span');
+    kvFamillesLabel.className = 'detail-kv-label';
+    kvFamillesLabel.textContent = 'Familles en lice';
+    kvFamilles.appendChild(kvFamillesLabel);
+    var kvFamillesValue = document.createElement('span');
+    kvFamillesValue.className = 'detail-kv-value';
+    var uniqueFamilles = {};
+    if (c.listes) {
+      c.listes.forEach(function(l) {
+        if (l.famille) uniqueFamilles[l.famille] = true;
+      });
+    }
+    Object.keys(uniqueFamilles).forEach(function(fam) {
+      var swatch = document.createElement('span');
+      swatch.style.cssText = 'display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:3px;background:' + (FAMILLE_COLOR[fam] || '#9E9E9E');
+      swatch.title = fam;
+      kvFamillesValue.appendChild(swatch);
+    });
+    if (Object.keys(uniqueFamilles).length === 0) {
+      kvFamillesValue.textContent = '\u2014';
+    }
+    kvFamilles.appendChild(kvFamillesValue);
+    statsSection.appendChild(kvFamilles);
+    content.appendChild(statsSection);
+
     document.getElementById('detail-panel').classList.add('open');
     updateURLWithCommune(code);
   }
@@ -1078,11 +1301,15 @@ input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border-radius
   var layerByCode = {};
 
   // Build search index from candidats data
-  // NOTE: Task 10 will properly update this; for now use candidats minimally
   for (var code in candidats) {
-    var c = candidats[code];
-    searchIndex.push({ code: code, name: c.n || code, nameNorm: normalizeSearch(c.n || code), color: FAMILLE_COLOR[c.f] || '#666' });
+    searchIndex.push({
+      code: code,
+      name: candidats[code].n,
+      norm: candidats[code].n.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(),
+      dep: candidats[code].dep_nom
+    });
   }
+  searchIndex.sort(function(a, b) { return a.norm.localeCompare(b.norm); });
 
   // Build layer lookup for quick access
   geoLayer.eachLayer(function(layer) {
@@ -1108,10 +1335,9 @@ input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border-radius
     var containsMatches = [];
     for (var i = 0; i < searchIndex.length && (startMatches.length + containsMatches.length) < 50; i++) {
       var entry = searchIndex[i];
-      var normalized = entry.nameNorm;
-      if (normalized.indexOf(q) === 0) {
+      if (entry.norm.indexOf(q) === 0) {
         startMatches.push(entry);
-      } else if (normalized.indexOf(q) > 0 || entry.code.indexOf(q) === 0) {
+      } else if (entry.norm.indexOf(q) > 0 || entry.code.indexOf(q) === 0) {
         containsMatches.push(entry);
       }
     }
@@ -1133,13 +1359,14 @@ input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border-radius
       var left = document.createElement('span');
       var swatch = document.createElement('span');
       swatch.className = 'search-item-swatch';
-      swatch.style.background = m.color || '#666';
+      var leadFam = getLeadingFamille(candidats[m.code]);
+      swatch.style.background = leadFam ? (FAMILLE_COLOR[leadFam] || '#666') : '#666';
       left.appendChild(swatch);
       left.appendChild(document.createTextNode(m.name));
 
       var right = document.createElement('span');
       right.className = 'search-item-code';
-      right.textContent = m.code;
+      right.textContent = m.dep ? m.code + ' \u2014 ' + m.dep : m.code;
 
       div.appendChild(left);
       div.appendChild(right);
