@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Carte politique — Intelligence commerciale videoverbalisation</title>
+<title>Carte Elections Municipales 2026</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
 <style>
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -39,8 +39,6 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; b
 .mode-btn:hover { color: #c0c3ca; }
 .mode-btn.active { color: #e2e4e9; background: rgba(255,255,255,0.08); }
 #mode-indicator { position: absolute; bottom: 0; height: 2px; border-radius: 1px; transition: left 0.2s ease, width 0.2s ease, background 0.2s ease; }
-#btn-methodo { background: none; border: 1px solid rgba(255,255,255,0.08); color: #8b8f98; width: 30px; height: 30px; border-radius: 6px; cursor: pointer; font-size: 14px; transition: all 0.15s; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
-#btn-methodo:hover { color: #e2e4e9; border-color: rgba(255,255,255,0.2); }
 
 /* --- Command Panel Sections --- */
 .cmd-section { padding: 12px 16px; border-bottom: 1px solid rgba(255,255,255,0.06); }
@@ -61,31 +59,11 @@ input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 12p
 input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; border: none; background: #4ecdc4; cursor: pointer; }
 .slider-value { min-width: 32px; text-align: right; font-weight: 600; font-size: 12px; color: #8b8f98; }
 
-/* --- Filter pills (politique mode) --- */
+/* --- Filter pills --- */
 .filter-pills { display: flex; flex-wrap: wrap; gap: 4px; }
 .filter-pill { padding: 4px 10px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.08); background: transparent; cursor: pointer; font-size: 12px; color: #8b8f98; transition: all 0.15s; }
 .filter-pill:hover { border-color: rgba(255,255,255,0.2); color: #e2e4e9; }
 .filter-pill.active { border-color: currentColor; color: #fff; }
-
-/* --- Score Distribution Histogram --- */
-.histogram { display: flex; align-items: flex-end; gap: 2px; height: 40px; margin: 4px 0; }
-.histogram-bar { flex: 1; background: rgba(255,255,255,0.08); border-radius: 2px 2px 0 0; min-height: 2px; transition: background 0.15s; }
-.histogram-labels { display: flex; justify-content: space-between; font-size: 10px; color: #555; margin-top: 2px; }
-
-/* --- Prospect List --- */
-.prospect-list { list-style: none; }
-.prospect-row { display: grid; grid-template-columns: 1fr auto; gap: 4px; padding: 8px 16px; cursor: pointer; border-bottom: 1px solid rgba(255,255,255,0.03); transition: background 0.1s; align-items: center; }
-.prospect-row:hover { background: rgba(255,255,255,0.04); }
-.prospect-row.selected { background: rgba(78,205,196,0.08); }
-.prospect-name { font-size: 13px; color: #e2e4e9; display: flex; align-items: center; gap: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.prospect-dot { width: 8px; height: 8px; border-radius: 2px; flex-shrink: 0; }
-.prospect-meta { font-size: 11px; color: #555; }
-.prospect-score-wrap { display: flex; align-items: center; gap: 6px; }
-.prospect-score { font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; min-width: 24px; text-align: right; }
-.prospect-bar { width: 40px; height: 5px; background: rgba(255,255,255,0.06); border-radius: 3px; overflow: hidden; }
-.prospect-bar-fill { height: 100%; border-radius: 3px; }
-.prospect-more { padding: 10px 16px; text-align: center; font-size: 12px; color: #4ecdc4; cursor: pointer; }
-.prospect-more:hover { background: rgba(255,255,255,0.04); }
 
 /* --- Legend (compact) --- */
 .legend-row { display: flex; align-items: center; gap: 8px; margin: 3px 0; font-size: 12px; color: #8b8f98; }
@@ -121,45 +99,6 @@ input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border-radius
 .detail-warning { font-size: 11px; color: #e8913a; margin-top: 4px; padding: 6px 8px; background: rgba(232,145,58,0.06); border-radius: 4px; }
 .detail-missing { font-size: 11px; color: #555; font-style: italic; }
 
-/* --- Argumentaire section --- */
-.argumentaire-narrative { font-size: 12px; line-height: 1.6; color: #b0b3ba; margin-bottom: 12px; padding: 10px; background: rgba(78,205,196,0.06); border-radius: 6px; border-left: 3px solid #4ecdc4; }
-.argumentaire-narrative strong { color: #e2e4e9; }
-.bench-table { width: 100%; font-size: 11px; border-collapse: collapse; margin: 8px 0; }
-.bench-table th { text-align: left; color: #555; font-weight: 600; padding: 4px 6px; border-bottom: 1px solid rgba(255,255,255,0.06); }
-.bench-table td { padding: 4px 6px; color: #b0b3ba; }
-.bench-table .bench-val { color: #e2e4e9; font-weight: 600; }
-.bench-pct { min-width: 50px; text-align: right; font-size: 10px; font-weight: 600; }
-.bench-pct-high { color: #e74c3c; }
-.bench-pct-mid { color: #f39c12; }
-.bench-pct-low { color: #27ae60; }
-.peer-links { font-size: 11px; color: #8b8f98; margin-top: 8px; }
-.peer-link { color: #4ecdc4; cursor: pointer; text-decoration: none; }
-.peer-link:hover { text-decoration: underline; }
-
-/* --- Methodology Drawer --- */
-#methodo-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 500; display: none; }
-#methodo-overlay.open { display: block; }
-#methodo-drawer { position: fixed; top: 0; right: 0; bottom: 0; width: 520px; background: #111318; border-left: 1px solid rgba(255,255,255,0.06); z-index: 501; overflow-y: auto; transform: translateX(100%); transition: transform 0.2s ease; padding: 24px; }
-#methodo-drawer.open { transform: translateX(0); }
-#methodo-drawer h2 { font-size: 18px; font-weight: 700; color: #fff; margin-bottom: 16px; }
-#methodo-drawer h3 { font-size: 14px; font-weight: 600; color: #e2e4e9; margin: 16px 0 8px; }
-#methodo-drawer p, #methodo-drawer li { font-size: 13px; color: #8b8f98; line-height: 1.6; margin: 4px 0; }
-#methodo-drawer table { width: 100%; border-collapse: collapse; font-size: 12px; margin: 8px 0; }
-#methodo-drawer th, #methodo-drawer td { padding: 5px 8px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.06); }
-#methodo-drawer th { color: #555; font-weight: 600; text-transform: uppercase; font-size: 10px; letter-spacing: 0.5px; }
-#methodo-drawer td { color: #8b8f98; }
-#methodo-drawer code { background: rgba(255,255,255,0.06); padding: 2px 5px; border-radius: 3px; font-size: 12px; }
-.methodo-close { position: sticky; top: 0; display: flex; justify-content: space-between; align-items: center; background: #111318; padding-bottom: 12px; margin: -24px -24px 0; padding: 16px 24px 12px; z-index: 1; }
-.methodo-close button { background: none; border: none; color: #555; font-size: 18px; cursor: pointer; padding: 4px 8px; border-radius: 4px; }
-.methodo-close button:hover { color: #e2e4e9; background: rgba(255,255,255,0.06); }
-.freshness-green { color: #4ecdc4; }
-.freshness-yellow { color: #f39c12; }
-.freshness-orange { color: #e8913a; }
-.freshness-red { color: #e74c3c; }
-
-/* --- Coverage banner --- */
-.coverage-banner { padding: 8px 12px; background: rgba(74,144,217,0.06); border-radius: 4px; font-size: 12px; color: #8b8f98; margin-bottom: 8px; border-left: 3px solid #4a90d9; }
-
 /* --- Loading --- */
 #loading { position: fixed; inset: 0; z-index: 2000; background: #0a0b10; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; }
 #loading .spinner { width: 32px; height: 32px; border: 3px solid rgba(255,255,255,0.08); border-top-color: #4ecdc4; border-radius: 50%; animation: spin 0.8s linear infinite; }
@@ -174,7 +113,6 @@ input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border-radius
   #map { grid-row: 2; grid-column: 1; }
   #bottom-bar { display: none; }
   #detail-panel { width: 100%; }
-  #methodo-drawer { width: 100%; }
   #search-box { width: 180px; }
   .mode-btn { padding: 5px 12px; font-size: 12px; }
 }
@@ -196,13 +134,13 @@ input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border-radius
       <div id="search-results"></div>
     </div>
     <div id="mode-tabs">
-      <button class="mode-btn active" data-mode="prospection">Prospection</button>
-      <button class="mode-btn" data-mode="politique">Politique</button>
-      <button class="mode-btn" data-mode="surveillance">Surveillance</button>
-      <button class="mode-btn" data-mode="securite">Securite</button>
+      <button class="mode-btn active" data-mode="politique">Politique</button>
+      <button class="mode-btn" data-mode="sortants">Sortants</button>
+      <button class="mode-btn" data-mode="thematique">Th&eacute;matique</button>
+      <button class="mode-btn" data-mode="competitivite">Comp&eacute;titivit&eacute;</button>
+      <button class="mode-btn" data-mode="couverture">Couverture</button>
       <div id="mode-indicator"></div>
     </div>
-    <button id="btn-methodo" title="Methodologie et sources">?</button>
   </div>
 
   <div id="cmd-panel">
@@ -226,15 +164,6 @@ input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border-radius
   <div id="info-metric"></div>
 </div>
 
-<div id="methodo-overlay"></div>
-<div id="methodo-drawer">
-  <div class="methodo-close">
-    <h2>Methodologie et sources</h2>
-    <button title="Fermer">&times;</button>
-  </div>
-  <div id="methodo-content"></div>
-</div>
-
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
 <script src="https://unpkg.com/topojson-client@3.1.0/dist/topojson-client.min.js" integrity="sha256-Jc0CrkhsxQY+AhWk5M+xXeg3AMh6xIusTVfcaq8+u4k=" crossorigin="anonymous"></script>
 <script>
@@ -247,31 +176,28 @@ input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border-radius
   });
 
   L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}{r}.png', {
-    attribution: '\u00a9 CARTO | Donnees: data.gouv.fr (RNE)',
+    attribution: '\u00a9 CARTO | Donnees: data.gouv.fr',
     maxZoom: 18
   }).addTo(map);
 
   var status = document.getElementById('load-status');
 
-  // Load data (parallel fetches)
-  status.textContent = 'Telechargement des donnees...';
+  // --- Fetch utility ---
   function fetchJSON(url) {
     return fetch(url).then(function(r) {
       if (!r.ok) throw new Error(url + ' : ' + r.status);
       return r.json();
     });
   }
+
+  // --- Load data (parallel fetches) ---
+  status.textContent = 'Telechargement des donnees...';
   var results;
   try {
-    var insightsP = fetchJSON('insights.json').catch(function(e) { console.warn('insights.json non disponible :', e.message); return {}; });
     results = await Promise.all([
-      fetchJSON('maires.json'),
-      fetchJSON('surveillance.json'),
-      fetchJSON('prospection.json'),
-      fetchJSON('communes-topo.json'),
-      fetchJSON('delinquance.json'),
-      fetchJSON('enrichment.json'),
-      insightsP
+      fetchJSON('data/candidats.json'),
+      fetchJSON('data/communes-topo.json'),
+      fetchJSON('data/themes.json')
     ]);
   } catch (err) {
     document.getElementById('load-text').textContent = 'Erreur de chargement';
@@ -279,87 +205,28 @@ input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border-radius
     status.style.color = '#e74c3c';
     return;
   }
-  var maires = results[0];
-  var surv = results[1];
-  var prosp = results[2];
-  var topoData = results[3];
-  var delinq = results[4];
-  var enrich = results[5];
-  var insights = results[6];
+  var candidats = results[0];
+  var topoData = results[1];
+  var themes = results[2];
+
+  // Lazy-load professions de foi in background
+  var pfData = null;
+  var pfLoading = fetchJSON('data/professions_de_foi.json')
+    .then(function(d) { pfData = d; })
+    .catch(function(e) { console.warn('PF load failed:', e.message); pfData = {}; });
 
   status.textContent = 'Construction de la carte...';
 
-  // Convert TopoJSON to GeoJSON
+  // --- Convert TopoJSON to GeoJSON ---
   var communesGeo = topojson.feature(topoData, topoData.objects.a_com2022);
   topoData = null;
 
-  // Pre-allocated style objects for common cases (avoid 35k allocations per restyle)
+  // --- Pre-allocated style objects (avoid 35k allocations per restyle) ---
   var STYLE_NO_DATA = { fillColor: '#444', fillOpacity: 0.15, weight: 0.2, color: '#222', opacity: 0.5, dashArray: null };
   var STYLE_FILTERED = { fillColor: '#333', fillOpacity: 0.15, weight: 0.2, color: '#111', opacity: 0.3, dashArray: null };
   var STYLE_HIDDEN = { fillOpacity: 0, weight: 0, opacity: 0, dashArray: null };
-  var STYLE_NO_DATA_DASHED = { fillColor: '#2a2a3e', fillOpacity: 0.25, weight: 0.4, color: '#444', opacity: 0.5, dashArray: '2 4' };
-  var STYLE_BELOW_MIN = { fillColor: '#444', fillOpacity: 0.15, weight: 0.2, color: '#222', opacity: 0.3, dashArray: null };
-  var STYLE_ZERO_RATIO = { fillColor: '#1a1a2e', fillOpacity: 0.5, weight: 0.3, color: '#333', opacity: 0.4, dashArray: null };
 
-  var BENCH_LABELS = {
-    crime_r: 'Criminalite /10k',
-    pm_r: 'Police mun. /10k',
-    accidents_r: 'Accidents /10k',
-    rev_med: 'Revenu median',
-    tx_pauv: 'Taux pauvrete'
-  };
-  var BENCH_ORDER = ['crime_r', 'pm_r', 'accidents_r', 'rev_med', 'tx_pauv'];
-  function fmtBenchVal(key, v) {
-    if (key === 'rev_med') return v.toLocaleString('fr') + ' \u20ac';
-    if (key === 'tx_pauv') return v + ' %';
-    return v;
-  }
-
-  // Familles in display order
-  var FAMILLES = [
-    { key: 'Gauche',                     color: '#E2001A', label: 'Gauche' },
-    { key: 'Centre',                     color: '#FFB300', label: 'Centre' },
-    { key: 'Droite',                     color: '#0056A6', label: 'Droite' },
-    { key: 'Extr\u00eame droite',        color: '#0D1B4A', label: 'Extreme droite' },
-    { key: 'Courants politiques divers', color: '#9E9E9E', label: 'Divers' },
-    { key: 'Non class\u00e9',            color: '#CCCCCC', label: 'Non classe' }
-  ];
-
-  // Count communes per famille
-  var familleCounts = {};
-  FAMILLES.forEach(function(f) { familleCounts[f.key] = 0; });
-  for (var code in maires) {
-    var fam = maires[code].f;
-    if (familleCounts[fam] !== undefined) {
-      familleCounts[fam]++;
-    }
-  }
-
-  // --- State ---
-  var activeFilter = null;
-  var currentMode = 'prospection';
-  var secuFilter = null;
-  var secuFilters = { ratioMin: 0, dataOnly: false };
-
-  var DELINQ_LABELS = {
-    cambr: 'Cambriolages', destr: 'Destructions/degrad.', escro: 'Escroqueries',
-    traf_stup: 'Trafic stupefiants', usage_stup: 'Usage stupefiants',
-    usage_stup_afd: 'Usage stup. (AFD)', viol_phys: 'Violences physiques',
-    viol_intraf: 'Violences intrafam.', viol_sex: 'Violences sexuelles',
-    vols_armes: 'Vols avec armes', vols_acc_veh: 'Vols access. vehicules',
-    vols_ds_veh: 'Vols dans vehicules', vols_veh: 'Vols de vehicules',
-    vols_sv: 'Vols sans violence', vols_viol: 'Vols violents'
-  };
-
-  var SURV_COLORS = [
-    { threshold: 0,  color: '#FFFFB2' },
-    { threshold: 5,  color: '#FED976' },
-    { threshold: 10, color: '#FEB24C' },
-    { threshold: 20, color: '#FD8D3C' },
-    { threshold: 30, color: '#FC4E2A' },
-    { threshold: 50, color: '#E31A1C' }
-  ];
-
+  // --- Utility ---
   function getThresholdColor(value, colorScale) {
     if (value === undefined || value === null) return '#444';
     for (var i = colorScale.length - 1; i >= 0; i--) {
@@ -368,12 +235,36 @@ input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border-radius
     return colorScale[0].color;
   }
 
-  var survFilters = { ratioMin: 0, dataOnly: false };
+  function escapeHtml(s) {
+    var div = document.createElement('div');
+    div.textContent = s;
+    return div.innerHTML;
+  }
+
+  // --- FAMILLES ---
+  var FAMILLES = [
+    { key: 'Gauche',          color: '#E2001A', label: 'Gauche' },
+    { key: 'Centre',          color: '#FFB300', label: 'Centre' },
+    { key: 'Droite',          color: '#0056A6', label: 'Droite' },
+    { key: 'Extr\u00eame droite',  color: '#0D1B4A', label: 'Extr\u00eame droite' },
+    { key: 'Divers',          color: '#9E9E9E', label: 'Divers' },
+    { key: 'Non class\u00e9',      color: '#CCCCCC', label: 'Non class\u00e9' }
+  ];
+  var FAMILLE_COLOR = {};
+  FAMILLES.forEach(function(f) { FAMILLE_COLOR[f.key] = f.color; });
+
+  // --- State ---
+  var currentMode = 'politique';
+  var activeFilter = null;
+  var sortantsFilters = { sortantOnly: false, ouverteOnly: false, changementOnly: false, nuanceConnueOnly: false };
+  var thematicQuery = null;
+  var thematicCache = {};
+  var competMinListes = 1;
 
   // --- URL state management ---
   function updateURL() {
     var params = new URLSearchParams();
-    if (currentMode !== 'prospection') params.set('mode', currentMode);
+    if (currentMode !== 'politique') params.set('mode', currentMode);
     if (activeFilter) params.set('filter', activeFilter);
     var qs = params.toString();
     var url = window.location.pathname + (qs ? '?' + qs : '') + window.location.hash;
@@ -382,7 +273,7 @@ input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border-radius
 
   function updateURLWithCommune(code) {
     var params = new URLSearchParams(window.location.search);
-    if (currentMode !== 'prospection') params.set('mode', currentMode);
+    if (currentMode !== 'politique') params.set('mode', currentMode);
     else params.delete('mode');
     if (code) params.set('commune', code);
     else params.delete('commune');
@@ -394,311 +285,50 @@ input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border-radius
   function readURLState() {
     var params = new URLSearchParams(window.location.search);
     return {
-      mode: params.get('mode') || 'prospection',
+      mode: params.get('mode') || 'politique',
       commune: params.get('commune') || null,
-      filter: params.get('filter') || null
+      filter: params.get('filter') || null,
+      q: params.get('q') || null
     };
   }
 
-  // Style function -- political mode
-  function getStylePolitique(feature) {
-    var code = feature.properties.codgeo;
-    var m = maires[code];
-    if (!m) return STYLE_NO_DATA;
+  // --- Style STUB functions (one per mode) ---
+  function getStylePolitique(feature, code, c) { return STYLE_NO_DATA; }
+  function getStyleSortants(feature, code, c) { return STYLE_NO_DATA; }
+  function getStyleThematique(feature, code, c) { return STYLE_NO_DATA; }
+  function getStyleCompetitivite(feature, code, c) { return STYLE_NO_DATA; }
+  function getStyleCouverture(feature, code, c) { return STYLE_NO_DATA; }
 
-    var isNC = m.f === 'Non class\u00e9';
-    var isFiltered = activeFilter && m.f !== activeFilter;
+  // --- Tooltip STUB functions (one per mode) ---
+  function getTooltipPolitique(code, c) { return { name: c.n, metric: '' }; }
+  function getTooltipSortants(code, c) { return { name: c.n, metric: '' }; }
+  function getTooltipThematique(code, c) { return { name: c.n, metric: '' }; }
+  function getTooltipCompetitivite(code, c) { return { name: c.n, metric: '' }; }
+  function getTooltipCouverture(code, c) { return { name: c.n, metric: '' }; }
 
-    if (isFiltered) return STYLE_FILTERED;
-
-    // Border encodes police municipale effectif
-    var s = surv[code];
-    var borderWeight = 0.3;
-    var borderColor = '#111';
-    var borderOpacity = 0.4;
-
-    if (s) {
-      var effectif = (s.pm || 0) + (s.asvp || 0);
-      if (effectif > 200) borderWeight = 4;
-      else if (effectif > 50) borderWeight = 3;
-      else if (effectif > 20) borderWeight = 2;
-      else if (effectif > 5) borderWeight = 1.5;
-      else if (effectif > 0) borderWeight = 1;
-      else borderWeight = 0.5;
-
-      borderColor = '#888';
-      borderOpacity = 0.6;
-    }
-
-    return {
-      fillColor: m.cl,
-      fillOpacity: isNC ? 0.3 : 0.8,
-      weight: borderWeight,
-      color: borderColor,
-      opacity: borderOpacity,
-      dashArray: null
-    };
-  }
-
-  // Style function -- surveillance mode
-  function getStyleSurveillance(feature) {
-    var code = feature.properties.codgeo;
-    var s = surv[code];
-    var m = maires[code];
-
-    if (!s) {
-      if (survFilters.dataOnly) return STYLE_HIDDEN;
-      return STYLE_NO_DATA_DASHED;
-    }
-
-    var ratio = s.r || 0;
-
-    if (ratio < survFilters.ratioMin) return STYLE_BELOW_MIN;
-    if (activeFilter && m && m.f !== activeFilter) return STYLE_FILTERED;
-
-    if (ratio === 0) return STYLE_ZERO_RATIO;
-
-    return {
-      fillColor: getThresholdColor(ratio, SURV_COLORS),
-      fillOpacity: 0.85,
-      weight: 0.3,
-      color: '#333',
-      opacity: 0.4,
-      dashArray: null
-    };
-  }
-
-  // --- Prospection scoring engine ---
-  var PROSP_SIGNALS = [
-    { key: 'stat_payant',  label: 'Stationnement payant',     weight: 30, year: '2019',
-      desc: 'Commune avec stationnement payant = besoin de verbalisation',
-      detail: 'Source : enquete GART/Cerema sur la reforme du stationnement payant sur voirie (data.gouv.fr, 2019, CSV). ' +
-        'Donnee binaire (oui/non) indiquant si la commune a du stationnement payant. ' +
-        'Signal : 1 si stationnement payant, 0 sinon. ' +
-        'Logique : une commune avec du stationnement payant a un besoin concret de verbalisation et donc un marche potentiel.' },
-    { key: 'pm_count',     label: 'Effectif police mun.',     weight: 20, year: '2024',
-      desc: 'Plus d\'agents = plus de moyens, rapporte a la population',
-      detail: 'Source : effectifs de police municipale par commune, Ministere de l\'Interieur (data.gouv.fr, 2024, ODS/XLSX). ' +
-        'On additionne les agents PM + ASVP, puis on calcule un ratio pour 10 000 habitants. ' +
-        'Signal : ratio / 50, plafonne a 1. Exemple : 25 agents / 10k hab. = signal de 0.5. ' +
-        'Logique : plus la commune a d\'agents, plus elle a les moyens et la volonte d\'investir dans la securite.' },
-    { key: 'pm_growth',    label: 'Croissance PM',            weight: 10, year: '2019-2024',
-      desc: 'Effectifs en hausse, ponderes par le volume',
-      detail: 'Source : meme dataset police municipale, croise sur 6 annees (2019 a 2024). ' +
-        'On calcule la croissance relative ponderee par le volume : min(taux_croissance * sqrt(effectif_actuel) / 5, 1). ' +
-        'Logique : une commune qui augmente ses effectifs est en dynamique d\'investissement, mais la croissance est ponderee par la taille ' +
-        'pour eviter que les petites variations (0 a 1 agent) ne dominent le signal.' },
-    { key: 'accidents',    label: 'Accidents routiers',       weight: 15, year: '2023-2024',
-      desc: 'Plus d\'accidents = besoin de securisation routiere',
-      detail: 'Source : base de donnees BAAC des accidents corporels de la circulation routiere (ONISR, data.gouv.fr, 2023-2024). ' +
-        'On compte le nombre d\'accidents par commune sur 2 ans, rapporte a la population pour 10 000 habitants. ' +
-        'Signal : ratio / 30, plafonne a 1. ' +
-        'Logique : un taux d\'accidents eleve indique un besoin de securisation routiere et donc un argumentaire de vente pour la videoverbalisation.' },
-    { key: 'pop_sweet',    label: 'Taille commune',           weight: 25, year: '2021',
-      desc: 'Communes 5k-100k habitants = cible ideale',
-      detail: 'Source : population legale INSEE (2021), presente dans les donnees de surveillance. ' +
-        'Transformation : courbe gaussienne en log centree sur 30 000 habitants (sigma = 1.2). ' +
-        'Formule : exp(-0.5 * ((ln(pop) - ln(30000)) / 1.2)^2). ' +
-        'Le signal vaut ~1 pour 30k hab., ~0.7 pour 10k ou 90k, et tend vers 0 pour les tres petites ou tres grandes communes. ' +
-        'Logique : les communes entre 5k et 100k sont la cible ideale -- assez grandes pour avoir des besoins, pas trop pour etre deja equipees.' },
-    { key: 'budget_capacity', label: 'Capacite budgetaire',      weight: 0, year: '2022',
-      desc: 'DGF par habitant (DGFiP 2022)',
-      detail: 'Source : comptes des communes (DGFiP, 2022). ' +
-        'DGF (dotation globale de fonctionnement) par habitant, normalisee sur 500 euros/hab. max. ' +
-        'Signal : dgf_hab / 500, plafonne a 1. ' +
-        'Logique : une commune avec des moyens financiers eleves est plus susceptible d\'investir dans la videoverbalisation.' }
-  ];
-
-  var prospWeights = {};
-  PROSP_SIGNALS.forEach(function(s) { prospWeights[s.key] = s.weight; });
-
-  var prospFilters = { statPayantOnly: false, noVideoverb: false, popMin: 0, qpvOnly: false };
-
-  // Score cache -- invalidated when weights change
-  var prospScoreCache = null;
-  function invalidateProspCache() { prospScoreCache = null; }
-
-  // Debounced map refresh for sliders
-  var prospUpdateTimer = null;
-  function scheduleProspRefresh() {
-    invalidateProspCache();
-    if (prospUpdateTimer) clearTimeout(prospUpdateTimer);
-    prospUpdateTimer = setTimeout(function() {
-      geoLayer.setStyle(getStyle);
-      prospListLimit = 200;
-      renderProspectList();
-      updateBottomBar();
-    }, 50);
-  }
-
-  function computeProspScore(code, returnDetail) {
-    if (!returnDetail && prospScoreCache && prospScoreCache[code] !== undefined) {
-      return prospScoreCache[code];
-    }
-    var p = prosp[code];
-    if (!p) return null;
-    var pop = p.pop || 0;
-
-    var signals = {};
-    signals.stat_payant = p.stat_payant ? 1 : 0;
-    var pmCount = (p.pm || 0) + (p.asvp || 0);
-    signals.pm_count = pop > 0 ? Math.min(pmCount / pop * 10000 / 50, 1) : 0;
-    // PM growth weighted by volume
-    if (p.pm_trend && p.pm_trend.length >= 2) {
-      var first = p.pm_trend[0];
-      var last = p.pm_trend[p.pm_trend.length - 1];
-      var growthRate = 0;
-      if (first > 0) {
-        growthRate = Math.max((last - first) / first, 0);
-      } else {
-        growthRate = last > 0 ? 1 : 0;
-      }
-      signals.pm_growth = Math.min(growthRate * Math.sqrt(last) / 5, 1);
-    } else {
-      signals.pm_growth = 0;
-    }
-    // Accidents per 10k inhabitants, capped
-    if (p.accidents && pop > 0) {
-      signals.accidents = Math.min(p.accidents / pop * 10000 / 30, 1);
-    } else {
-      signals.accidents = 0;
-    }
-    if (pop > 0) {
-      var logPop = Math.log(pop);
-      var logCenter = Math.log(30000);
-      var sigma = 1.2;
-      signals.pop_sweet = Math.exp(-0.5 * Math.pow((logPop - logCenter) / sigma, 2));
-    } else {
-      signals.pop_sweet = 0;
-    }
-    // Budget capacity from enrichment data
-    var enData = enrich[code];
-    if (enData && enData.dgf_hab !== undefined) {
-      signals.budget_capacity = Math.min(enData.dgf_hab / 500, 1);
-    } else {
-      signals.budget_capacity = 0;
-    }
-
-    var totalWeight = 0;
-    var weightedSum = 0;
-    for (var key in signals) {
-      var w = prospWeights[key] || 0;
-      totalWeight += w;
-      weightedSum += signals[key] * w;
-    }
-    if (totalWeight === 0) return null;
-    var score = Math.round(weightedSum / totalWeight * 100);
-
-    if (returnDetail) {
-      var detail = [];
-      PROSP_SIGNALS.forEach(function(sig) {
-        var w = prospWeights[sig.key] || 0;
-        var raw = signals[sig.key] || 0;
-        var contrib = totalWeight > 0 ? Math.round(raw * w / totalWeight * 100) : 0;
-        detail.push({ key: sig.key, label: sig.label, raw: raw, weight: w, contrib: contrib });
-      });
-      return { score: score, detail: detail };
-    }
-    if (!prospScoreCache) prospScoreCache = {};
-    prospScoreCache[code] = score;
-    return score;
-  }
-
-  function passesProspFilters(codeOrData) {
-    var p = typeof codeOrData === 'string' ? prosp[codeOrData] : codeOrData;
-    if (!p) return false;
-    if (prospFilters.statPayantOnly && !p.stat_payant) return false;
-    if (prospFilters.noVideoverb && p.videoverb) return false;
-    var pop = p.pop || 0;
-    if (pop < prospFilters.popMin) return false;
-    var pCode = typeof codeOrData === 'string' ? codeOrData : null;
-    if (prospFilters.qpvOnly && (!pCode || !enrich[pCode] || !enrich[pCode].qpv)) return false;
-    return true;
-  }
-
-  var PROSP_COLORS = [
-    { threshold: 0,  color: '#2c3e50' },
-    { threshold: 20, color: '#3498db' },
-    { threshold: 40, color: '#f39c12' },
-    { threshold: 60, color: '#e67e22' },
-    { threshold: 80, color: '#e74c3c' }
-  ];
-
-  // Style function -- prospection mode
-  function getStyleProspection(feature) {
-    var code = feature.properties.codgeo;
-    var p = prosp[code];
-    if (!p) return STYLE_FILTERED;
-
-    if (!passesProspFilters(code)) return STYLE_BELOW_MIN;
-
-    var score = computeProspScore(code);
-    if (score === null) return STYLE_BELOW_MIN;
-
-    return {
-      fillColor: getThresholdColor(score, PROSP_COLORS),
-      fillOpacity: 0.8,
-      weight: 0.3,
-      color: '#222',
-      opacity: 0.5,
-      dashArray: null
-    };
-  }
-
-  // --- Securite color scale (violet/magenta) ---
-  var SECU_COLORS = [
-    { threshold: 0,   color: '#1a1a2e' },
-    { threshold: 20,  color: '#4a1942' },
-    { threshold: 50,  color: '#7b2d5f' },
-    { threshold: 100, color: '#b5446e' },
-    { threshold: 200, color: '#e8665c' },
-    { threshold: 400, color: '#f5a623' }
-  ];
-
-  function getSecuRatio(code) {
-    var d = delinq[code];
-    if (!d) return null;
-    if (!secuFilter) return d.r || 0;
-    var catVal = (d.cats && d.cats[secuFilter]) || 0;
-    var pop = d.pop || 1;
-    return Math.round(catVal / pop * 10000 * 10) / 10;
-  }
-
-  // Style function -- securite mode
-  function getStyleSecurite(feature) {
-    var code = feature.properties.codgeo;
-    var d = delinq[code];
-    var m = maires[code];
-
-    if (!d) {
-      if (secuFilters.dataOnly) return STYLE_HIDDEN;
-      return STYLE_NO_DATA_DASHED;
-    }
-
-    var ratio = getSecuRatio(code);
-    if (ratio === null) ratio = 0;
-
-    if (ratio < secuFilters.ratioMin) return STYLE_BELOW_MIN;
-    if (activeFilter && m && m.f !== activeFilter) return STYLE_FILTERED;
-
-    if (ratio === 0) return STYLE_ZERO_RATIO;
-
-    return {
-      fillColor: getThresholdColor(ratio, SECU_COLORS),
-      fillOpacity: 0.85,
-      weight: 0.3,
-      color: '#333',
-      opacity: 0.4,
-      dashArray: null
-    };
-  }
-
-  // Style dispatcher
+  // --- Style dispatcher ---
   function getStyle(feature) {
-    if (currentMode === 'surveillance') return getStyleSurveillance(feature);
-    if (currentMode === 'prospection') return getStyleProspection(feature);
-    if (currentMode === 'securite') return getStyleSecurite(feature);
-    return getStylePolitique(feature);
+    var code = feature.properties.codgeo;
+    var c = candidats[code];
+    if (!c) return STYLE_NO_DATA;
+    if (currentMode === 'politique') return getStylePolitique(feature, code, c);
+    if (currentMode === 'sortants') return getStyleSortants(feature, code, c);
+    if (currentMode === 'thematique') return getStyleThematique(feature, code, c);
+    if (currentMode === 'competitivite') return getStyleCompetitivite(feature, code, c);
+    if (currentMode === 'couverture') return getStyleCouverture(feature, code, c);
+    return STYLE_NO_DATA;
+  }
+
+  // --- Tooltip dispatcher ---
+  function getTooltip(code) {
+    var c = candidats[code];
+    if (!c) return { name: code, metric: 'Pas de donn\u00e9es' };
+    if (currentMode === 'politique') return getTooltipPolitique(code, c);
+    if (currentMode === 'sortants') return getTooltipSortants(code, c);
+    if (currentMode === 'thematique') return getTooltipThematique(code, c);
+    if (currentMode === 'competitivite') return getTooltipCompetitivite(code, c);
+    if (currentMode === 'couverture') return getTooltipCouverture(code, c);
+    return { name: c.n, metric: '' };
   }
 
   // --- Info tooltip (minimal) ---
@@ -719,641 +349,17 @@ input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border-radius
 
   function showInfo(feature) {
     var code = feature.properties.codgeo;
-    var m = maires[code];
-
-    infoName.textContent = (m ? m.n : code) + ' (' + code + ')';
-
-    // Key metric based on mode
-    if (currentMode === 'prospection') {
-      var score = computeProspScore(code);
-      infoMetric.textContent = score !== null ? 'Score : ' + score + '/100' : 'Score : N/A';
-    } else if (currentMode === 'politique') {
-      infoMetric.textContent = m ? (m.f + ' \u2014 ' + (m.lb || '') + (m.nu ? ' (' + m.nu + ')' : '')) : 'Pas de donnees';
-    } else if (currentMode === 'securite') {
-      var d = delinq[code];
-      if (d) {
-        var sRatio = getSecuRatio(code);
-        var catLabel = secuFilter ? (DELINQ_LABELS[secuFilter] || secuFilter) : 'Total';
-        infoMetric.textContent = catLabel + ' : ' + (sRatio !== null ? sRatio : 0) + ' /10k hab';
-      } else {
-        infoMetric.textContent = 'Pas de donnees';
-      }
-    } else {
-      var s = surv[code];
-      if (s && s.r) {
-        infoMetric.textContent = s.r + ' /10k hab';
-      } else if (s) {
-        infoMetric.textContent = '0 agents';
-      } else {
-        infoMetric.textContent = 'Pas de donnees';
-      }
-    }
-
+    var tt = getTooltip(code);
+    infoName.textContent = tt.name;
+    infoMetric.textContent = tt.metric;
     infoPanel.style.display = 'block';
   }
 
-  // --- Argumentaire narrative builder ---
-  function buildNarrative(code) {
-    var ins = insights[code];
-    if (!ins || !ins.flags) return null;
-    var f = ins.flags;
-    var b = ins.bench || {};
-    var m = maires[code];
-    var p = prosp[code];
-    var pop = p ? p.pop : (surv[code] ? surv[code].pop : 0);
-    var name = m ? m.n : code;
-
-    var phrases = [];
-    if (f.crime_above_peers && b.crime_r) {
-      phrases.push('La delinquance enregistree est superieure a ' + b.crime_r.pct + '% des communes comparables (' + b.crime_r.val + ' vs ' + b.crime_r.med + ' /10k).');
-    }
-    if (f.no_pm_peers_have) {
-      phrases.push(f.peers_pm_pct + '% des communes similaires disposent d\'une police municipale, mais pas ' + name + '.');
-    }
-    if (f.no_vv_peers_have) {
-      phrases.push(f.peers_vv_pct + '% des communes comparables sont deja equipees en videoverbalisation.');
-    }
-    if (f.pm_growing) {
-      phrases.push('Les effectifs de police municipale sont en croissance, signe d\'une dynamique d\'investissement en securite.');
-    }
-    if (f.high_accident_rate && b.accidents_r) {
-      phrases.push('Le taux d\'accidents corporels (' + b.accidents_r.val.toFixed(1) + ' /10k) est au-dessus de la mediane des pairs (' + b.accidents_r.med.toFixed(1) + ').');
-    }
-    if (f.budget_capacity) {
-      var dgf = (enrich[code] || {}).dgf_hab;
-      if (dgf !== undefined) {
-        phrases.push('La capacite budgetaire (DGF ' + dgf.toFixed(0) + ' \u20ac/hab) permet d\'envisager un investissement.');
-      }
-    }
-    if (f.high_poverty && b.tx_pauv) {
-      phrases.push('Attention : taux de pauvrete eleve (' + b.tx_pauv.val + '%), a prendre en compte dans l\'approche commerciale.');
-    }
-
-    if (phrases.length === 0) return null;
-
-    var frag = document.createDocumentFragment();
-    var opener = document.createElement('strong');
-    opener.textContent = name + ' (' + (pop ? pop.toLocaleString('fr') : '?') + ' hab.) \u2014 ';
-    frag.appendChild(opener);
-    phrases.forEach(function(text, i) {
-      if (i > 0) frag.appendChild(document.createTextNode(' '));
-      frag.appendChild(document.createTextNode(text));
-    });
-    return frag;
-  }
-
-  // --- Detail panel ---
+  // --- Detail panel (stub) ---
   function openDetail(code) {
-    var panel = document.getElementById('detail-panel');
-    var content = document.getElementById('detail-content');
-    content.textContent = '';
+    document.getElementById('detail-content').textContent = 'Detail for ' + code + ' (TODO)';
+    document.getElementById('detail-panel').classList.add('open');
     updateURLWithCommune(code);
-
-    var m = maires[code];
-    var s = surv[code];
-    var p = prosp[code];
-
-    // Header section
-    var headerSec = document.createElement('div');
-    headerSec.className = 'detail-section';
-
-    var nameEl = document.createElement('div');
-    nameEl.className = 'detail-header-name';
-    nameEl.textContent = (m ? m.n : (p ? code : code)) + ' (' + code + ')';
-    headerSec.appendChild(nameEl);
-
-    var popVal = p ? p.pop : (s ? s.pop : 0);
-    if (popVal) {
-      var popEl = document.createElement('div');
-      popEl.className = 'detail-header-sub';
-      popEl.textContent = popVal.toLocaleString('fr') + ' hab.';
-      headerSec.appendChild(popEl);
-    }
-
-    if (m && m.f) {
-      var badgeEl = document.createElement('span');
-      badgeEl.className = 'detail-badge';
-      badgeEl.style.background = m.cl || '#444';
-      badgeEl.style.color = '#fff';
-      badgeEl.textContent = m.f;
-      var badgeWrap = document.createElement('div');
-      badgeWrap.style.marginTop = '6px';
-      badgeWrap.appendChild(badgeEl);
-      headerSec.appendChild(badgeWrap);
-    }
-
-    if (m && m.m) {
-      var maireEl = document.createElement('div');
-      maireEl.className = 'detail-header-sub';
-      maireEl.style.marginTop = '4px';
-      maireEl.textContent = 'Maire : ' + m.m + ' \u2014 ' + (m.lb || '') + (m.nu ? ' (' + m.nu + ')' : '');
-      headerSec.appendChild(maireEl);
-    }
-
-    content.appendChild(headerSec);
-
-    // Score section
-    if (p) {
-      var scoreSec = document.createElement('div');
-      scoreSec.className = 'detail-section';
-
-      var scoreResult = computeProspScore(code, true);
-      if (scoreResult && scoreResult.score !== null) {
-        var scoreColor = getThresholdColor(scoreResult.score, PROSP_COLORS);
-        var scoreBig = document.createElement('span');
-        scoreBig.className = 'detail-score-big';
-        scoreBig.style.color = scoreColor;
-        scoreBig.textContent = scoreResult.score + '/100';
-
-        // Compute rank
-        var higherCount = 0;
-        var totalCount = 0;
-        for (var c in prosp) {
-          if (passesProspFilters(c)) {
-            var sc = computeProspScore(c);
-            if (sc !== null) {
-              totalCount++;
-              if (sc > scoreResult.score) higherCount++;
-            }
-          }
-        }
-        var rankPct = totalCount > 0 ? Math.round(higherCount / totalCount * 100) : 0;
-        var rankEl = document.createElement('span');
-        rankEl.className = 'detail-rank';
-        rankEl.textContent = 'Top ' + Math.max(rankPct, 1) + '%';
-
-        var scoreRow = document.createElement('div');
-        scoreRow.appendChild(scoreBig);
-        scoreRow.appendChild(rankEl);
-        scoreSec.appendChild(scoreRow);
-
-        // Signal decomposition
-        if (scoreResult.detail) {
-          scoreResult.detail.forEach(function(sig) {
-            var row = document.createElement('div');
-            row.className = 'detail-signal-row';
-
-            var barBg = document.createElement('div');
-            barBg.className = 'detail-signal-bar-bg';
-            var barFill = document.createElement('div');
-            barFill.className = 'detail-signal-bar-fill';
-            barFill.style.width = Math.round(sig.raw * 100) + '%';
-            barFill.style.background = sig.raw > 0.6 ? '#4ecdc4' : (sig.raw > 0.3 ? '#f39c12' : '#e74c3c');
-            barBg.appendChild(barFill);
-            row.appendChild(barBg);
-
-            var labelEl = document.createElement('span');
-            labelEl.className = 'detail-signal-label';
-            labelEl.textContent = sig.label;
-            row.appendChild(labelEl);
-
-            var valEl = document.createElement('span');
-            valEl.className = 'detail-signal-value';
-            valEl.textContent = '+' + sig.contrib;
-            row.appendChild(valEl);
-
-            // Find signal year
-            var sigDef = null;
-            PROSP_SIGNALS.forEach(function(sd) { if (sd.key === sig.key) sigDef = sd; });
-            if (sigDef) {
-              var yearEl = document.createElement('span');
-              yearEl.className = 'detail-signal-year';
-              var yr = parseInt(sigDef.year, 10) || 0;
-              if (yr >= 2023) yearEl.className += ' freshness-green';
-              else if (yr >= 2021) yearEl.className += ' freshness-yellow';
-              else if (yr >= 2019) yearEl.className += ' freshness-orange';
-              else yearEl.className += ' freshness-red';
-              yearEl.textContent = '(' + sigDef.year + ')';
-              row.appendChild(yearEl);
-            }
-
-            scoreSec.appendChild(row);
-          });
-        }
-
-        // Coverage warning for stat_payant
-        var warnEl = document.createElement('div');
-        warnEl.className = 'detail-warning';
-        warnEl.textContent = 'Couverture partielle : 226 communes sur ~800+ reelles';
-        scoreSec.appendChild(warnEl);
-      }
-
-      content.appendChild(scoreSec);
-    }
-
-    // --- Argumentaire section ---
-    var ins = insights[code];
-    if (ins) {
-      var argSec = document.createElement('div');
-      argSec.className = 'detail-section';
-
-      var argTitle = document.createElement('div');
-      argTitle.className = 'cmd-section-title';
-      argTitle.textContent = 'ARGUMENTAIRE';
-      argSec.appendChild(argTitle);
-
-      var narrative = buildNarrative(code);
-      if (narrative) {
-        var narDiv = document.createElement('div');
-        narDiv.className = 'argumentaire-narrative';
-        narDiv.appendChild(narrative);
-        argSec.appendChild(narDiv);
-      }
-
-      var bench = ins.bench;
-      if (bench && Object.keys(bench).length > 0) {
-        var table = document.createElement('table');
-        table.className = 'bench-table';
-
-        var thead = document.createElement('thead');
-        var headRow = document.createElement('tr');
-        ['Indicateur', 'Commune', 'Pairs (med.)', 'Rang'].forEach(function(h) {
-          var th = document.createElement('th');
-          th.textContent = h;
-          headRow.appendChild(th);
-        });
-        thead.appendChild(headRow);
-        table.appendChild(thead);
-
-        var tbody = document.createElement('tbody');
-        BENCH_ORDER.forEach(function(key) {
-          if (!bench[key]) return;
-          var bv = bench[key];
-          var tr = document.createElement('tr');
-
-          var tdLabel = document.createElement('td');
-          tdLabel.textContent = BENCH_LABELS[key] || key;
-          tr.appendChild(tdLabel);
-
-          var tdVal = document.createElement('td');
-          tdVal.className = 'bench-val';
-          tdVal.textContent = fmtBenchVal(key, bv.val);
-          tr.appendChild(tdVal);
-
-          var tdMed = document.createElement('td');
-          tdMed.textContent = fmtBenchVal(key, bv.med);
-          tr.appendChild(tdMed);
-
-          var tdPct = document.createElement('td');
-          tdPct.className = 'bench-pct';
-          tdPct.textContent = bv.pct + 'e pct';
-          if (key === 'rev_med') {
-            tdPct.className += bv.pct > 60 ? ' bench-pct-low' : (bv.pct > 30 ? ' bench-pct-mid' : ' bench-pct-high');
-          } else {
-            tdPct.className += bv.pct > 75 ? ' bench-pct-high' : (bv.pct > 50 ? ' bench-pct-mid' : ' bench-pct-low');
-          }
-          tr.appendChild(tdPct);
-
-          tbody.appendChild(tr);
-        });
-        table.appendChild(tbody);
-        argSec.appendChild(table);
-      }
-
-      if (ins.peers && ins.peer_names) {
-        var peerDiv = document.createElement('div');
-        peerDiv.className = 'peer-links';
-        peerDiv.appendChild(document.createTextNode('Communes comparables : '));
-        ins.peers.forEach(function(pc, i) {
-          if (i > 0) peerDiv.appendChild(document.createTextNode(', '));
-          var link = document.createElement('span');
-          link.className = 'peer-link';
-          link.textContent = ins.peer_names[i] || pc;
-          link.addEventListener('click', function() {
-            var layer = layerByCode[pc];
-            if (layer) {
-              map.fitBounds(layer.getBounds());
-              openDetail(pc);
-            }
-          });
-          peerDiv.appendChild(link);
-        });
-        argSec.appendChild(peerDiv);
-      }
-
-      content.appendChild(argSec);
-    }
-
-    // Surveillance section
-    if (s || p) {
-      var survSec = document.createElement('div');
-      survSec.className = 'detail-section';
-
-      var survTitle = document.createElement('div');
-      survTitle.className = 'cmd-section-title';
-      survTitle.textContent = 'SURVEILLANCE';
-      survSec.appendChild(survTitle);
-
-      var pData = p || {};
-
-      if (!s) {
-        var noDataEl = document.createElement('div');
-        noDataEl.className = 'detail-missing';
-        noDataEl.textContent = 'Donnees indisponibles';
-        survSec.appendChild(noDataEl);
-      } else {
-        var kvData = [
-          { label: 'Police municipale', value: (s.pm || 0) + ' agents' },
-          { label: 'ASVP', value: (s.asvp || 0) + ' agents' }
-        ];
-        var ratioVal = s.r || 0;
-        var ratioText = ratioVal.toString() + ' /10k';
-        if (s.r_raw) ratioText += ' (brut: ' + s.r_raw + ')';
-        kvData.push({ label: 'Ratio /10k', value: ratioText });
-        kvData.push({ label: 'Population', value: (popVal || 0).toLocaleString('fr') });
-
-        kvData.forEach(function(kv) {
-          var row = document.createElement('div');
-          row.className = 'detail-kv';
-          var lbl = document.createElement('span');
-          lbl.className = 'detail-kv-label';
-          lbl.textContent = kv.label;
-          var val = document.createElement('span');
-          val.className = 'detail-kv-value';
-          val.textContent = kv.value;
-          row.appendChild(lbl);
-          row.appendChild(val);
-          survSec.appendChild(row);
-        });
-      }
-
-      // PM trend sparkline
-      if (pData.pm_trend && pData.pm_trend.length >= 2) {
-        var sparkWrap = document.createElement('div');
-        sparkWrap.style.marginTop = '8px';
-        var sparkLabel = document.createElement('div');
-        sparkLabel.style.fontSize = '11px';
-        sparkLabel.style.color = '#555';
-        sparkLabel.style.marginBottom = '4px';
-        var years = pData.pm_trend_years || [];
-        sparkLabel.textContent = 'Evolution PM' + (years.length ? ' (' + years[0] + '-' + years[years.length - 1] + ')' : '');
-        sparkWrap.appendChild(sparkLabel);
-
-        var svgNS = 'http://www.w3.org/2000/svg';
-        var svg = document.createElementNS(svgNS, 'svg');
-        svg.setAttribute('width', '100');
-        svg.setAttribute('height', '24');
-        svg.style.display = 'block';
-
-        var trend = pData.pm_trend;
-        var maxV = 0;
-        trend.forEach(function(v) { if (v > maxV) maxV = v; });
-        if (maxV === 0) maxV = 1;
-        var pts = [];
-        for (var ti = 0; ti < trend.length; ti++) {
-          var tx = (ti / (trend.length - 1)) * 96 + 2;
-          var ty = 22 - (trend[ti] / maxV) * 20;
-          pts.push(tx.toFixed(1) + ',' + ty.toFixed(1));
-        }
-        var polyline = document.createElementNS(svgNS, 'polyline');
-        polyline.setAttribute('points', pts.join(' '));
-        polyline.setAttribute('fill', 'none');
-        polyline.setAttribute('stroke', '#4ecdc4');
-        polyline.setAttribute('stroke-width', '1.5');
-        svg.appendChild(polyline);
-        sparkWrap.appendChild(svg);
-        survSec.appendChild(sparkWrap);
-      }
-
-      content.appendChild(survSec);
-    }
-
-    // Signals section
-    if (p) {
-      var sigSec = document.createElement('div');
-      sigSec.className = 'detail-section';
-
-      var sigTitle = document.createElement('div');
-      sigTitle.className = 'cmd-section-title';
-      sigTitle.textContent = 'SIGNAUX';
-      sigSec.appendChild(sigTitle);
-
-      var sigKv = [
-        { label: 'Stationnement payant', value: p.stat_payant ? 'Oui' : 'Non' },
-        { label: 'Videoverbalisation', value: p.videoverb ? 'Oui' : 'Non' },
-        { label: 'Accidents', value: (p.accidents || 0).toString() }
-      ];
-
-      sigKv.forEach(function(kv) {
-        var row = document.createElement('div');
-        row.className = 'detail-kv';
-        var lbl = document.createElement('span');
-        lbl.className = 'detail-kv-label';
-        lbl.textContent = kv.label;
-        var val = document.createElement('span');
-        val.className = 'detail-kv-value';
-        val.textContent = kv.value;
-        row.appendChild(lbl);
-        row.appendChild(val);
-        sigSec.appendChild(row);
-      });
-
-      content.appendChild(sigSec);
-    }
-
-    // QPV badge (in surveillance section or standalone)
-    var en = enrich[code];
-    if (en && en.qpv) {
-      var qpvBadge = document.createElement('span');
-      qpvBadge.className = 'detail-badge';
-      qpvBadge.style.background = '#8e44ad';
-      qpvBadge.style.color = '#fff';
-      qpvBadge.style.marginTop = '6px';
-      qpvBadge.style.display = 'inline-block';
-      qpvBadge.textContent = 'QPV : ' + en.qpv + ' quartier' + (en.qpv > 1 ? 's' : '');
-      var qpvWrap = document.createElement('div');
-      qpvWrap.style.marginTop = '4px';
-      qpvWrap.appendChild(qpvBadge);
-      // Append to header section
-      headerSec.appendChild(qpvWrap);
-    }
-
-    // Delinquance section
-    var dl = delinq[code];
-    if (dl) {
-      var delSec = document.createElement('div');
-      delSec.className = 'detail-section';
-
-      var delTitleRow = document.createElement('div');
-      delTitleRow.style.display = 'flex';
-      delTitleRow.style.alignItems = 'center';
-      delTitleRow.style.gap = '8px';
-      var delTitle = document.createElement('span');
-      delTitle.className = 'cmd-section-title';
-      delTitle.style.marginBottom = '0';
-      delTitle.textContent = 'DELINQUANCE ENREGISTREE';
-      delTitleRow.appendChild(delTitle);
-      var delFresh = document.createElement('span');
-      delFresh.className = 'detail-badge';
-      delFresh.style.background = 'rgba(39,174,96,0.15)';
-      delFresh.style.color = '#27ae60';
-      delFresh.style.fontSize = '10px';
-      delFresh.textContent = dl.year || '2024';
-      delTitleRow.appendChild(delFresh);
-      delSec.appendChild(delTitleRow);
-
-      // Large ratio
-      var delRatioBig = document.createElement('div');
-      delRatioBig.className = 'detail-score-big';
-      delRatioBig.style.color = '#c0392b';
-      delRatioBig.style.marginTop = '6px';
-      delRatioBig.textContent = (dl.r || 0) + ' /10k';
-      delSec.appendChild(delRatioBig);
-
-      var delTotal = document.createElement('div');
-      delTotal.style.fontSize = '12px';
-      delTotal.style.color = '#8b8f98';
-      delTotal.textContent = (dl.total || 0).toLocaleString('fr') + ' faits constates';
-      delSec.appendChild(delTotal);
-
-      // Category breakdown: horizontal bars sorted by volume
-      if (dl.cats) {
-        var catEntries = [];
-        for (var catKey in dl.cats) {
-          catEntries.push({ key: catKey, count: dl.cats[catKey] });
-        }
-        catEntries.sort(function(a, b) { return b.count - a.count; });
-        var maxCatCount = catEntries.length > 0 ? catEntries[0].count : 1;
-
-        var catWrap = document.createElement('div');
-        catWrap.style.marginTop = '8px';
-        catEntries.forEach(function(cat) {
-          var catRow = document.createElement('div');
-          catRow.style.display = 'flex';
-          catRow.style.alignItems = 'center';
-          catRow.style.gap = '6px';
-          catRow.style.margin = '3px 0';
-          catRow.style.fontSize = '11px';
-
-          var catLbl = document.createElement('span');
-          catLbl.style.width = '130px';
-          catLbl.style.flexShrink = '0';
-          catLbl.style.color = '#8b8f98';
-          catLbl.style.overflow = 'hidden';
-          catLbl.style.textOverflow = 'ellipsis';
-          catLbl.style.whiteSpace = 'nowrap';
-          catLbl.textContent = DELINQ_LABELS[cat.key] || cat.key;
-          catRow.appendChild(catLbl);
-
-          var catBarBg = document.createElement('div');
-          catBarBg.style.flex = '1';
-          catBarBg.style.height = '5px';
-          catBarBg.style.background = 'rgba(255,255,255,0.06)';
-          catBarBg.style.borderRadius = '3px';
-          catBarBg.style.overflow = 'hidden';
-          var catBarFill = document.createElement('div');
-          catBarFill.style.height = '100%';
-          catBarFill.style.borderRadius = '3px';
-          catBarFill.style.width = Math.round(cat.count / maxCatCount * 100) + '%';
-          catBarFill.style.background = '#c0392b';
-          catBarBg.appendChild(catBarFill);
-          catRow.appendChild(catBarBg);
-
-          var catCount = document.createElement('span');
-          catCount.style.minWidth = '35px';
-          catCount.style.textAlign = 'right';
-          catCount.style.color = '#e2e4e9';
-          catCount.style.fontWeight = '500';
-          catCount.textContent = cat.count.toLocaleString('fr');
-          catRow.appendChild(catCount);
-
-          var catRatio = document.createElement('span');
-          catRatio.style.minWidth = '45px';
-          catRatio.style.textAlign = 'right';
-          catRatio.style.color = '#555';
-          var crPop = dl.pop || 1;
-          catRatio.textContent = (Math.round(cat.count / crPop * 10000 * 10) / 10) + '/10k';
-          catRow.appendChild(catRatio);
-
-          catWrap.appendChild(catRow);
-        });
-        delSec.appendChild(catWrap);
-      }
-
-      content.appendChild(delSec);
-    }
-
-    // Socio-economic section
-    if (en && (en.rev_med || en.dgf_hab || en.dette_hab || en.cafn_hab)) {
-      var ecoSec = document.createElement('div');
-      ecoSec.className = 'detail-section';
-
-      var ecoTitle = document.createElement('div');
-      ecoTitle.className = 'cmd-section-title';
-      ecoTitle.textContent = 'CONTEXTE SOCIO-ECONOMIQUE';
-      ecoSec.appendChild(ecoTitle);
-
-      function addEcoRow(label, value, freshYear, freshColor) {
-        var row = document.createElement('div');
-        row.className = 'detail-kv';
-        var lbl = document.createElement('span');
-        lbl.className = 'detail-kv-label';
-        lbl.textContent = label;
-        var val = document.createElement('span');
-        val.className = 'detail-kv-value';
-        val.style.display = 'flex';
-        val.style.alignItems = 'center';
-        val.style.gap = '6px';
-        var valText = document.createTextNode(value);
-        val.appendChild(valText);
-        if (freshYear) {
-          var fb = document.createElement('span');
-          fb.className = 'detail-badge';
-          fb.style.fontSize = '9px';
-          fb.style.padding = '1px 5px';
-          fb.style.background = 'rgba(' + (freshColor === '#27ae60' ? '39,174,96' : (freshColor === '#f39c12' ? '243,156,18' : '230,126,34')) + ',0.15)';
-          fb.style.color = freshColor;
-          fb.textContent = freshYear;
-          val.appendChild(fb);
-        }
-        row.appendChild(lbl);
-        row.appendChild(val);
-        ecoSec.appendChild(row);
-      }
-
-      if (en.rev_med) {
-        addEcoRow('Revenu median', en.rev_med.toLocaleString('fr') + ' \u20ac', '2021', '#f39c12');
-      }
-      if (en.tx_pauv !== undefined) {
-        addEcoRow('Taux de pauvrete', en.tx_pauv + ' %', '2021', '#f39c12');
-      }
-      if (en.dgf_hab !== undefined) {
-        addEcoRow('DGF / habitant', en.dgf_hab.toFixed(1) + ' \u20ac', '2022', '#f39c12');
-      }
-      if (en.dette_hab !== undefined) {
-        addEcoRow('Dette / habitant', en.dette_hab.toFixed(1) + ' \u20ac', '2022', '#f39c12');
-      }
-      if (en.cafn_hab !== undefined) {
-        addEcoRow('CAF nette / hab.', en.cafn_hab.toFixed(1) + ' \u20ac', '2022', '#f39c12');
-      }
-      if (en.perso_hab !== undefined) {
-        addEcoRow('Charges personnel / hab.', en.perso_hab.toFixed(1) + ' \u20ac', '2022', '#f39c12');
-      }
-
-      content.appendChild(ecoSec);
-    }
-
-    // Missing data section (only show truly missing items)
-    var missSec = document.createElement('div');
-    missSec.className = 'detail-section';
-    var hasMissing = false;
-    if (!dl) {
-      var miss1 = document.createElement('div');
-      miss1.className = 'detail-missing';
-      miss1.textContent = 'Statistiques delinquance : non disponible (commune < seuil)';
-      missSec.appendChild(miss1);
-      hasMissing = true;
-    }
-    if (!en || (!en.rev_med && !en.dgf_hab)) {
-      var miss2 = document.createElement('div');
-      miss2.className = 'detail-missing';
-      miss2.textContent = 'Donnees socio-economiques : non disponible';
-      missSec.appendChild(miss2);
-      hasMissing = true;
-    }
-    if (hasMissing) content.appendChild(missSec);
-
-    panel.classList.add('open');
   }
 
   // --- Detail panel close ---
@@ -1362,7 +368,7 @@ input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border-radius
     updateURLWithCommune(null);
   });
 
-  // Create GeoJSON layer
+  // --- Create GeoJSON layer ---
   var geoLayer = L.geoJSON(communesGeo, {
     style: getStyle,
     onEachFeature: function(feature, layer) {
@@ -1390,13 +396,25 @@ input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border-radius
   }).addTo(map);
   communesGeo = null;
 
-  // Filter update function
+  // --- Filter update function ---
   function updateFilter() {
     geoLayer.setStyle(getStyle);
   }
 
+  // --- renderCmd STUB functions (one per mode) ---
+  function renderCmdPolitique() { document.getElementById('cmd-content').textContent = 'Mode Politique (TODO)'; }
+  function renderCmdSortants() { document.getElementById('cmd-content').textContent = 'Mode Sortants (TODO)'; }
+  function renderCmdThematique() { document.getElementById('cmd-content').textContent = 'Mode Th\u00e9matique (TODO)'; }
+  function renderCmdCompetitivite() { document.getElementById('cmd-content').textContent = 'Mode Comp\u00e9titivit\u00e9 (TODO)'; }
+  function renderCmdCouverture() { document.getElementById('cmd-content').textContent = 'Mode Couverture (TODO)'; }
+
+  // --- updateBottomBar (stub) ---
+  function updateBottomBar() {
+    document.getElementById('bottom-stats').textContent = Object.keys(candidats).length + ' communes';
+  }
+
   // --- Mode toggle ---
-  var MODE_COLORS = { politique: '#4a90d9', surveillance: '#e8913a', prospection: '#4ecdc4', securite: '#c0392b' };
+  var MODE_COLORS = { politique: '#4a90d9', sortants: '#e8913a', thematique: '#4ecdc4', competitivite: '#c0392b', couverture: '#8e44ad' };
   var modeIndicator = document.getElementById('mode-indicator');
 
   function updateModeIndicator() {
@@ -1421,15 +439,12 @@ input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border-radius
     // Clear cmd-content
     document.getElementById('cmd-content').textContent = '';
 
-    if (mode === 'securite') {
-      secuFilter = null;
-      secuFilters = { ratioMin: 0, dataOnly: false };
-    }
-
-    if (mode === 'prospection') renderCmdProspection();
-    else if (mode === 'politique') renderCmdPolitique();
-    else if (mode === 'surveillance') renderCmdSurveillance();
-    else if (mode === 'securite') renderCmdSecurite();
+    // Render sidebar for current mode
+    if (currentMode === 'politique') renderCmdPolitique();
+    else if (currentMode === 'sortants') renderCmdSortants();
+    else if (currentMode === 'thematique') renderCmdThematique();
+    else if (currentMode === 'competitivite') renderCmdCompetitivite();
+    else if (currentMode === 'couverture') renderCmdCouverture();
 
     // Hide info tooltip
     infoPanel.style.display = 'none';
@@ -1450,1295 +465,17 @@ input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border-radius
     })(modeButtons[i]));
   }
 
-  // --- Compact population format ---
-  function popCompact(n) {
-    if (!n) return '0';
-    if (n >= 1000000) return (n / 1000000).toFixed(1).replace(/\.0$/, '') + 'M';
-    if (n >= 10000) return Math.round(n / 1000) + 'k';
-    if (n >= 1000) return (n / 1000).toFixed(1).replace(/\.0$/, '') + 'k';
-    return n.toString();
-  }
-
-  // --- renderCmdProspection ---
-  function renderCmdProspection() {
-    var container = document.getElementById('cmd-content');
-
-    // A. Filters section
-    var filterSec = document.createElement('div');
-    filterSec.className = 'cmd-section';
-    var filterTitle = document.createElement('div');
-    filterTitle.className = 'cmd-section-title';
-    filterTitle.textContent = 'FILTRES';
-    filterSec.appendChild(filterTitle);
-
-    // Stat payant checkbox
-    var row1 = document.createElement('div');
-    row1.className = 'filter-row';
-    var lbl1 = document.createElement('label');
-    var cb1 = document.createElement('input');
-    cb1.type = 'checkbox';
-    cb1.checked = prospFilters.statPayantOnly;
-    cb1.addEventListener('change', function() {
-      prospFilters.statPayantOnly = this.checked;
-      invalidateProspCache();
-      geoLayer.setStyle(getStyle);
-      prospListLimit = 200;
-      renderProspectList();
-      updateBottomBar();
-    });
-    lbl1.appendChild(cb1);
-    lbl1.appendChild(document.createTextNode(' Stat. payant uniquement'));
-    row1.appendChild(lbl1);
-    filterSec.appendChild(row1);
-
-    // No videoverb checkbox
-    var row2 = document.createElement('div');
-    row2.className = 'filter-row';
-    var lbl2 = document.createElement('label');
-    var cb2 = document.createElement('input');
-    cb2.type = 'checkbox';
-    cb2.checked = prospFilters.noVideoverb;
-    cb2.addEventListener('change', function() {
-      prospFilters.noVideoverb = this.checked;
-      invalidateProspCache();
-      geoLayer.setStyle(getStyle);
-      prospListLimit = 200;
-      renderProspectList();
-      updateBottomBar();
-    });
-    lbl2.appendChild(cb2);
-    lbl2.appendChild(document.createTextNode(' Sans videoverbalisation'));
-    row2.appendChild(lbl2);
-    filterSec.appendChild(row2);
-
-    // QPV only checkbox
-    var rowQpv = document.createElement('div');
-    rowQpv.className = 'filter-row';
-    var lblQpv = document.createElement('label');
-    var cbQpv = document.createElement('input');
-    cbQpv.type = 'checkbox';
-    cbQpv.checked = prospFilters.qpvOnly;
-    cbQpv.addEventListener('change', function() {
-      prospFilters.qpvOnly = this.checked;
-      invalidateProspCache();
-      geoLayer.setStyle(getStyle);
-      prospListLimit = 200;
-      renderProspectList();
-      updateBottomBar();
-    });
-    lblQpv.appendChild(cbQpv);
-    lblQpv.appendChild(document.createTextNode(' Commune avec QPV'));
-    rowQpv.appendChild(lblQpv);
-    filterSec.appendChild(rowQpv);
-
-    // Pop min slider
-    var row3 = document.createElement('div');
-    row3.className = 'filter-row';
-    var lbl3 = document.createElement('span');
-    lbl3.style.color = '#8b8f98';
-    lbl3.textContent = 'Pop. min :';
-    row3.appendChild(lbl3);
-    var sl3 = document.createElement('input');
-    sl3.type = 'range';
-    sl3.min = '0';
-    sl3.max = '100000';
-    sl3.step = '1000';
-    sl3.value = prospFilters.popMin.toString();
-    var sv3 = document.createElement('span');
-    sv3.className = 'slider-value';
-    sv3.textContent = popCompact(prospFilters.popMin);
-    var popMinTimer = null;
-    sl3.addEventListener('input', function() {
-      var v = parseInt(this.value, 10);
-      prospFilters.popMin = v;
-      sv3.textContent = popCompact(v);
-      invalidateProspCache();
-      if (popMinTimer) clearTimeout(popMinTimer);
-      popMinTimer = setTimeout(function() {
-        geoLayer.setStyle(getStyle);
-        prospListLimit = 200;
-        renderProspectList();
-        updateBottomBar();
-      }, 50);
-    });
-    row3.appendChild(sl3);
-    row3.appendChild(sv3);
-    filterSec.appendChild(row3);
-
-    container.appendChild(filterSec);
-
-    // B. Parametres section (collapsible, closed by default)
-    var paramSec = document.createElement('div');
-    paramSec.className = 'cmd-section';
-    var paramTitle = document.createElement('div');
-    paramTitle.className = 'cmd-section-title cmd-section-collapsible';
-    var paramTitleText = document.createTextNode('PARAMETRES ');
-    paramTitle.appendChild(paramTitleText);
-    var chevron = document.createElement('span');
-    chevron.className = 'chevron';
-    chevron.textContent = '\u25B6';
-    paramTitle.appendChild(chevron);
-    var paramBody = document.createElement('div');
-    paramBody.className = 'cmd-section-body collapsed';
-    paramTitle.addEventListener('click', function() {
-      paramBody.classList.toggle('collapsed');
-      paramTitle.classList.toggle('open');
-    });
-    paramSec.appendChild(paramTitle);
-
-    PROSP_SIGNALS.forEach(function(sig) {
-      var row = document.createElement('div');
-      row.className = 'filter-row';
-      var label = document.createElement('span');
-      label.style.color = '#8b8f98';
-      label.style.fontSize = '12px';
-      label.style.minWidth = '120px';
-      label.textContent = sig.label + ' (' + sig.year + ')';
-      row.appendChild(label);
-
-      var slider = document.createElement('input');
-      slider.type = 'range';
-      slider.min = '0';
-      slider.max = '100';
-      slider.value = (prospWeights[sig.key] || 0).toString();
-
-      var valSpan = document.createElement('span');
-      valSpan.className = 'slider-value';
-      valSpan.textContent = (prospWeights[sig.key] || 0).toString();
-
-      slider.addEventListener('input', function() {
-        var v = parseInt(this.value, 10);
-        prospWeights[sig.key] = v;
-        valSpan.textContent = v.toString();
-        scheduleProspRefresh();
-      });
-
-      row.appendChild(slider);
-      row.appendChild(valSpan);
-      paramBody.appendChild(row);
-    });
-
-    paramSec.appendChild(paramBody);
-    container.appendChild(paramSec);
-
-    // C + D: Histogram and prospect list rendered in a wrapper
-    var listWrap = document.createElement('div');
-    listWrap.id = 'prospect-list-wrap';
-    container.appendChild(listWrap);
-
-    renderProspectList();
-
-    // E. Legend section
-    var legSec = document.createElement('div');
-    legSec.className = 'cmd-section';
-    var legTitle = document.createElement('div');
-    legTitle.className = 'cmd-section-title';
-    legTitle.textContent = 'LEGENDE';
-    legSec.appendChild(legTitle);
-
-    PROSP_COLORS.forEach(function(pc, idx) {
-      var next = PROSP_COLORS[idx + 1];
-      var row = document.createElement('div');
-      row.className = 'legend-row';
-      var swatch = document.createElement('div');
-      swatch.className = 'legend-swatch';
-      swatch.style.background = pc.color;
-      row.appendChild(swatch);
-      var txt = document.createElement('span');
-      txt.textContent = next ? (pc.threshold + ' - ' + (next.threshold - 1)) : (pc.threshold + '+');
-      row.appendChild(txt);
-      legSec.appendChild(row);
-    });
-
-    var noDataRow = document.createElement('div');
-    noDataRow.className = 'legend-row';
-    var noDataSwatch = document.createElement('div');
-    noDataSwatch.className = 'legend-swatch';
-    noDataSwatch.style.background = '#333';
-    noDataSwatch.style.border = '1px dashed #555';
-    noDataRow.appendChild(noDataSwatch);
-    var noDataTxt = document.createElement('span');
-    noDataTxt.textContent = 'Pas de donnees';
-    noDataRow.appendChild(noDataTxt);
-    legSec.appendChild(noDataRow);
-
-    container.appendChild(legSec);
-  }
-
-  // Prospect list rendering (reusable, called on filter/weight change)
-  var prospListLimit = 200;
-
-  function renderProspectList() {
-    var wrap = document.getElementById('prospect-list-wrap');
-    if (!wrap) return;
-    wrap.textContent = '';
-
-    // Compute scores for all filtered communes
-    var scored = [];
-    for (var code in prosp) {
-      if (!passesProspFilters(code)) continue;
-      var score = computeProspScore(code);
-      if (score === null) continue;
-      scored.push({ code: code, score: score });
-    }
-    scored.sort(function(a, b) { return b.score - a.score; });
-
-    // C. Histogram
-    var histSec = document.createElement('div');
-    histSec.className = 'cmd-section';
-    var histTitle = document.createElement('div');
-    histTitle.className = 'cmd-section-title';
-    histTitle.textContent = 'DISTRIBUTION';
-    histSec.appendChild(histTitle);
-
-    var buckets = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; // 0-9, 10-19, ..., 90-100
-    scored.forEach(function(item) {
-      var idx = Math.min(Math.floor(item.score / 10), 9);
-      buckets[idx]++;
-    });
-    var maxBucket = 1;
-    buckets.forEach(function(b) { if (b > maxBucket) maxBucket = b; });
-
-    var histDiv = document.createElement('div');
-    histDiv.className = 'histogram';
-    buckets.forEach(function(count, idx) {
-      var bar = document.createElement('div');
-      bar.className = 'histogram-bar';
-      // Use log scale
-      var h = count > 0 ? (Math.log(count + 1) / Math.log(maxBucket + 1)) * 100 : 0;
-      bar.style.height = Math.max(h, 2) + '%';
-      bar.style.background = getThresholdColor(idx * 10, PROSP_COLORS);
-      bar.title = (idx * 10) + '-' + (idx === 9 ? '100' : (idx * 10 + 9)) + ' : ' + count;
-      histDiv.appendChild(bar);
-    });
-    histSec.appendChild(histDiv);
-
-    var histLabels = document.createElement('div');
-    histLabels.className = 'histogram-labels';
-    var hl0 = document.createElement('span');
-    hl0.textContent = '0';
-    var hl50 = document.createElement('span');
-    hl50.textContent = '50';
-    var hl100 = document.createElement('span');
-    hl100.textContent = '100';
-    histLabels.appendChild(hl0);
-    histLabels.appendChild(hl50);
-    histLabels.appendChild(hl100);
-    histSec.appendChild(histLabels);
-
-    var above50 = 0;
-    scored.forEach(function(item) { if (item.score >= 50) above50++; });
-    var histNote = document.createElement('div');
-    histNote.style.fontSize = '11px';
-    histNote.style.color = '#8b8f98';
-    histNote.style.marginTop = '4px';
-    histNote.textContent = above50 + ' communes > 50/100';
-    histSec.appendChild(histNote);
-
-    wrap.appendChild(histSec);
-
-    // D. Ranked prospect list
-    var listDiv = document.createElement('div');
-    listDiv.className = 'prospect-list';
-
-    var showCount = Math.min(scored.length, prospListLimit);
-    for (var i = 0; i < showCount; i++) {
-      var item = scored[i];
-      var row = document.createElement('div');
-      row.className = 'prospect-row';
-      row.setAttribute('data-code', item.code);
-
-      var nameDiv = document.createElement('div');
-      nameDiv.className = 'prospect-name';
-
-      var dot = document.createElement('span');
-      dot.className = 'prospect-dot';
-      var mc = maires[item.code];
-      dot.style.background = mc ? (mc.cl || '#444') : '#444';
-      nameDiv.appendChild(dot);
-
-      var nameText = document.createTextNode(mc ? mc.n : item.code);
-      nameDiv.appendChild(nameText);
-
-      var meta = document.createElement('span');
-      meta.className = 'prospect-meta';
-      var pData = prosp[item.code];
-      meta.textContent = popCompact(pData ? pData.pop : 0);
-      nameDiv.appendChild(meta);
-
-      row.appendChild(nameDiv);
-
-      var scoreWrap = document.createElement('div');
-      scoreWrap.className = 'prospect-score-wrap';
-
-      var barOuter = document.createElement('div');
-      barOuter.className = 'prospect-bar';
-      var barFill = document.createElement('div');
-      barFill.className = 'prospect-bar-fill';
-      var sColor = getThresholdColor(item.score, PROSP_COLORS);
-      barFill.style.width = item.score + '%';
-      barFill.style.background = sColor;
-      barOuter.appendChild(barFill);
-      scoreWrap.appendChild(barOuter);
-
-      var scoreSpan = document.createElement('span');
-      scoreSpan.className = 'prospect-score';
-      scoreSpan.style.color = sColor;
-      scoreSpan.textContent = item.score.toString();
-      scoreWrap.appendChild(scoreSpan);
-
-      row.appendChild(scoreWrap);
-
-      // Hover: highlight on map
-      (function(c) {
-        row.addEventListener('mouseenter', function() {
-          var layer = layerByCode[c];
-          if (layer) layer.setStyle({ weight: 2, color: '#fff', opacity: 1 });
-        });
-        row.addEventListener('mouseleave', function() {
-          var layer = layerByCode[c];
-          if (layer) geoLayer.resetStyle(layer);
-        });
-        row.addEventListener('click', function() {
-          var prev = document.querySelector('.prospect-row.selected');
-          if (prev) prev.classList.remove('selected');
-          row.classList.add('selected');
-          openDetail(c);
-          var layer = layerByCode[c];
-          if (layer) map.fitBounds(layer.getBounds(), { maxZoom: 13, padding: [50, 50] });
-        });
-      })(item.code);
-
-      listDiv.appendChild(row);
-    }
-
-    wrap.appendChild(listDiv);
-
-    // "Voir les X suivantes" link
-    if (scored.length > prospListLimit) {
-      var moreDiv = document.createElement('div');
-      moreDiv.className = 'prospect-more';
-      moreDiv.textContent = 'Voir les ' + (scored.length - prospListLimit) + ' suivantes';
-      moreDiv.addEventListener('click', function() {
-        prospListLimit = scored.length;
-        renderProspectList();
-      });
-      wrap.appendChild(moreDiv);
-    }
-  }
-
-  // --- renderCmdPolitique ---
-  function renderCmdPolitique() {
-    var container = document.getElementById('cmd-content');
-
-    // Coverage banner
-    var totalWithNuance = 0;
-    var totalCommunes = 0;
-    for (var code in maires) {
-      totalCommunes++;
-      if (maires[code].f !== 'Non class\u00e9') totalWithNuance++;
-    }
-    var banner = document.createElement('div');
-    banner.className = 'cmd-section';
-    var bannerDiv = document.createElement('div');
-    bannerDiv.className = 'coverage-banner';
-    bannerDiv.textContent = totalWithNuance.toLocaleString('fr') + ' / ' + totalCommunes.toLocaleString('fr') + ' communes avec nuance officielle \u2014 Municipales 2020';
-    banner.appendChild(bannerDiv);
-    container.appendChild(banner);
-
-    // Filter pills
-    var pillSec = document.createElement('div');
-    pillSec.className = 'cmd-section';
-    var pillTitle = document.createElement('div');
-    pillTitle.className = 'cmd-section-title';
-    pillTitle.textContent = 'FAMILLES POLITIQUES';
-    pillSec.appendChild(pillTitle);
-
-    var pillsDiv = document.createElement('div');
-    pillsDiv.className = 'filter-pills';
-
-    // "Tous" pill
-    var allPill = document.createElement('button');
-    allPill.className = 'filter-pill' + (!activeFilter ? ' active' : '');
-    allPill.textContent = 'Tous';
-    if (!activeFilter) allPill.style.color = '#e2e4e9';
-    allPill.addEventListener('click', function() {
-      activeFilter = null;
-      updateFilter();
-      document.getElementById('cmd-content').textContent = '';
-      renderCmdPolitique();
-    });
-    pillsDiv.appendChild(allPill);
-
-    FAMILLES.forEach(function(fam) {
-      var pill = document.createElement('button');
-      pill.className = 'filter-pill' + (activeFilter === fam.key ? ' active' : '');
-      pill.textContent = fam.label;
-      if (activeFilter === fam.key) pill.style.color = fam.color;
-      pill.addEventListener('click', function() {
-        activeFilter = fam.key;
-        updateFilter();
-        document.getElementById('cmd-content').textContent = '';
-        renderCmdPolitique();
-      });
-      pillsDiv.appendChild(pill);
-    });
-    pillSec.appendChild(pillsDiv);
-    container.appendChild(pillSec);
-
-    // Legend with counts
-    var legSec = document.createElement('div');
-    legSec.className = 'cmd-section';
-    var legTitle = document.createElement('div');
-    legTitle.className = 'cmd-section-title';
-    legTitle.textContent = 'LEGENDE';
-    legSec.appendChild(legTitle);
-
-    FAMILLES.forEach(function(fam) {
-      var row = document.createElement('div');
-      row.className = 'legend-row';
-      row.style.cursor = 'pointer';
-      var swatch = document.createElement('div');
-      swatch.className = 'legend-swatch';
-      swatch.style.background = fam.color;
-      row.appendChild(swatch);
-      var txt = document.createElement('span');
-      txt.textContent = fam.label;
-      row.appendChild(txt);
-      var cnt = document.createElement('span');
-      cnt.className = 'legend-count';
-      cnt.textContent = (familleCounts[fam.key] || 0).toLocaleString('fr');
-      row.appendChild(cnt);
-      row.addEventListener('click', function() {
-        activeFilter = fam.key;
-        updateFilter();
-        document.getElementById('cmd-content').textContent = '';
-        renderCmdPolitique();
-      });
-      legSec.appendChild(row);
-    });
-    container.appendChild(legSec);
-
-    // Surveillance sub-legend note
-    var noteSec = document.createElement('div');
-    noteSec.className = 'cmd-section';
-    var noteText = document.createElement('div');
-    noteText.style.fontSize = '11px';
-    noteText.style.color = '#555';
-    noteText.textContent = 'Epaisseur bordure = effectif police municipale';
-    noteSec.appendChild(noteText);
-    container.appendChild(noteSec);
-  }
-
-  // --- renderCmdSurveillance ---
-  function renderCmdSurveillance() {
-    var container = document.getElementById('cmd-content');
-
-    // Filters section
-    var filterSec = document.createElement('div');
-    filterSec.className = 'cmd-section';
-    var filterTitle = document.createElement('div');
-    filterTitle.className = 'cmd-section-title';
-    filterTitle.textContent = 'FILTRES';
-    filterSec.appendChild(filterTitle);
-
-    // Ratio slider
-    var row1 = document.createElement('div');
-    row1.className = 'filter-row';
-    var lbl1 = document.createElement('span');
-    lbl1.style.color = '#8b8f98';
-    lbl1.textContent = 'Ratio min :';
-    row1.appendChild(lbl1);
-    var sl1 = document.createElement('input');
-    sl1.type = 'range';
-    sl1.min = '0';
-    sl1.max = '50';
-    sl1.step = '1';
-    sl1.value = survFilters.ratioMin.toString();
-    var sv1 = document.createElement('span');
-    sv1.className = 'slider-value';
-    sv1.textContent = survFilters.ratioMin.toString();
-    var survSliderTimer = null;
-    sl1.addEventListener('input', function() {
-      survFilters.ratioMin = parseInt(this.value, 10);
-      sv1.textContent = survFilters.ratioMin.toString();
-      if (survSliderTimer) clearTimeout(survSliderTimer);
-      survSliderTimer = setTimeout(function() {
-        geoLayer.setStyle(getStyle);
-        renderSurvStats();
-        updateBottomBar();
-      }, 50);
-    });
-    row1.appendChild(sl1);
-    row1.appendChild(sv1);
-    filterSec.appendChild(row1);
-
-    // Data only checkbox
-    var row2 = document.createElement('div');
-    row2.className = 'filter-row';
-    var lbl2 = document.createElement('label');
-    var cb2 = document.createElement('input');
-    cb2.type = 'checkbox';
-    cb2.checked = survFilters.dataOnly;
-    cb2.addEventListener('change', function() {
-      survFilters.dataOnly = this.checked;
-      geoLayer.setStyle(getStyle);
-      renderSurvStats();
-      updateBottomBar();
-    });
-    lbl2.appendChild(cb2);
-    lbl2.appendChild(document.createTextNode(' Donnees uniquement'));
-    row2.appendChild(lbl2);
-    filterSec.appendChild(row2);
-
-    container.appendChild(filterSec);
-
-    // Stats wrapper (re-rendered on filter change)
-    var statsWrap = document.createElement('div');
-    statsWrap.id = 'surv-stats-wrap';
-    container.appendChild(statsWrap);
-
-    renderSurvStats();
-
-    // Legend
-    var legSec = document.createElement('div');
-    legSec.className = 'cmd-section';
-    var legTitle = document.createElement('div');
-    legTitle.className = 'cmd-section-title';
-    legTitle.textContent = 'LEGENDE';
-    legSec.appendChild(legTitle);
-
-    SURV_COLORS.forEach(function(sc, idx) {
-      var next = SURV_COLORS[idx + 1];
-      var row = document.createElement('div');
-      row.className = 'legend-row';
-      var swatch = document.createElement('div');
-      swatch.className = 'legend-swatch';
-      swatch.style.background = sc.color;
-      row.appendChild(swatch);
-      var txt = document.createElement('span');
-      txt.textContent = next ? (sc.threshold + ' - ' + (next.threshold - 1) + ' /10k') : (sc.threshold + '+ /10k');
-      row.appendChild(txt);
-      legSec.appendChild(row);
-    });
-
-    // No data item
-    var ndRow = document.createElement('div');
-    ndRow.className = 'legend-row';
-    var ndSwatch = document.createElement('div');
-    ndSwatch.className = 'legend-swatch';
-    ndSwatch.style.background = '#2a2a3e';
-    ndSwatch.style.border = '1px dashed #555';
-    ndRow.appendChild(ndSwatch);
-    var ndTxt = document.createElement('span');
-    ndTxt.textContent = 'Pas de donnees';
-    ndRow.appendChild(ndTxt);
-    legSec.appendChild(ndRow);
-
-    container.appendChild(legSec);
-
-    // Source note
-    var srcSec = document.createElement('div');
-    srcSec.className = 'cmd-section';
-    var srcNote = document.createElement('div');
-    srcNote.style.fontSize = '11px';
-    srcNote.style.color = '#555';
-    srcNote.textContent = 'Police mun. : donnees 2024 | Pop. : INSEE 2021 | Ratio plafonne a 50';
-    srcSec.appendChild(srcNote);
-    container.appendChild(srcSec);
-  }
-
-  function renderSurvStats() {
-    var wrap = document.getElementById('surv-stats-wrap');
-    if (!wrap) return;
-    wrap.textContent = '';
-
-    // Per-famille breakdown (exclude "Non classe")
-    var famStats = {};
-    FAMILLES.forEach(function(f) {
-      if (f.key === 'Non class\u00e9') return;
-      famStats[f.key] = { count: 0, totalRatio: 0 };
-    });
-
-    for (var code in surv) {
-      var s = surv[code];
-      var m = maires[code];
-      if (!m || !s || s.r === undefined) continue;
-      if (m.f === 'Non class\u00e9') continue;
-      if ((s.r || 0) < survFilters.ratioMin) continue;
-      if (famStats[m.f]) {
-        famStats[m.f].count++;
-        famStats[m.f].totalRatio += (s.r || 0);
-      }
-    }
-
-    var statsSec = document.createElement('div');
-    statsSec.className = 'cmd-section';
-    var statsTitle = document.createElement('div');
-    statsTitle.className = 'cmd-section-title';
-    statsTitle.textContent = 'PAR FAMILLE POLITIQUE';
-    statsSec.appendChild(statsTitle);
-
-    var table = document.createElement('table');
-    table.style.width = '100%';
-    table.style.borderCollapse = 'collapse';
-    table.style.fontSize = '12px';
-
-    var thead = document.createElement('thead');
-    var headRow = document.createElement('tr');
-    ['Famille', 'Communes', 'Moy. ratio'].forEach(function(h) {
-      var th = document.createElement('th');
-      th.textContent = h;
-      th.style.padding = '4px 6px';
-      th.style.textAlign = 'left';
-      th.style.borderBottom = '1px solid rgba(255,255,255,0.06)';
-      th.style.color = '#555';
-      th.style.fontWeight = '600';
-      th.style.fontSize = '10px';
-      th.style.textTransform = 'uppercase';
-      th.style.letterSpacing = '0.5px';
-      headRow.appendChild(th);
-    });
-    thead.appendChild(headRow);
-    table.appendChild(thead);
-
-    var tbody = document.createElement('tbody');
-    var maxRatio = 0;
-    var maxFam = '';
-
-    FAMILLES.forEach(function(fam) {
-      if (fam.key === 'Non class\u00e9') return;
-      var fs = famStats[fam.key];
-      if (!fs || fs.count === 0) return;
-      var avg = (fs.totalRatio / fs.count).toFixed(1);
-      if (parseFloat(avg) > maxRatio) {
-        maxRatio = parseFloat(avg);
-        maxFam = fam.label;
-      }
-      var tr = document.createElement('tr');
-      tr.style.cursor = 'pointer';
-      tr.addEventListener('click', function() {
-        activeFilter = fam.key;
-        updateFilter();
-        document.getElementById('cmd-content').textContent = '';
-        renderCmdSurveillance();
-        updateBottomBar();
-      });
-
-      var td1 = document.createElement('td');
-      td1.style.padding = '4px 6px';
-      td1.style.borderBottom = '1px solid rgba(255,255,255,0.04)';
-      td1.style.color = '#8b8f98';
-      var swatch = document.createElement('span');
-      swatch.style.display = 'inline-block';
-      swatch.style.width = '8px';
-      swatch.style.height = '8px';
-      swatch.style.borderRadius = '2px';
-      swatch.style.background = fam.color;
-      swatch.style.marginRight = '6px';
-      td1.appendChild(swatch);
-      td1.appendChild(document.createTextNode(fam.label));
-
-      var td2 = document.createElement('td');
-      td2.style.padding = '4px 6px';
-      td2.style.borderBottom = '1px solid rgba(255,255,255,0.04)';
-      td2.style.color = '#8b8f98';
-      td2.textContent = fs.count.toString();
-
-      var td3 = document.createElement('td');
-      td3.style.padding = '4px 6px';
-      td3.style.borderBottom = '1px solid rgba(255,255,255,0.04)';
-      td3.style.color = '#e2e4e9';
-      td3.style.fontWeight = '500';
-      td3.textContent = avg;
-
-      tr.appendChild(td1);
-      tr.appendChild(td2);
-      tr.appendChild(td3);
-      tbody.appendChild(tr);
-    });
-
-    table.appendChild(tbody);
-    statsSec.appendChild(table);
-
-    // Summary
-    if (maxFam) {
-      // Find second highest for comparison
-      var secondRatio = 0;
-      var secondFam = '';
-      FAMILLES.forEach(function(fam) {
-        if (fam.key === 'Non class\u00e9') return;
-        var fs = famStats[fam.key];
-        if (!fs || fs.count === 0) return;
-        var avg = parseFloat((fs.totalRatio / fs.count).toFixed(1));
-        if (avg < maxRatio && avg > secondRatio) {
-          secondRatio = avg;
-          secondFam = fam.label;
-        }
-      });
-
-      var summary = document.createElement('div');
-      summary.style.fontSize = '12px';
-      summary.style.color = '#8b8f98';
-      summary.style.marginTop = '8px';
-      var txt = maxFam + ' a le ratio le plus eleve (' + maxRatio.toFixed(1) + '/10k)';
-      if (secondFam && secondRatio > 0) {
-        var pct = Math.round((maxRatio - secondRatio) / secondRatio * 100);
-        txt += ', ' + pct + '% de plus que ' + secondFam + ' (' + secondRatio.toFixed(1) + '/10k)';
-      }
-      summary.textContent = txt;
-      statsSec.appendChild(summary);
-    }
-
-    wrap.appendChild(statsSec);
-  }
-
-  // --- renderCmdSecurite ---
-  function renderCmdSecurite() {
-    var container = document.getElementById('cmd-content');
-
-    // A. Filters section
-    var filterSec = document.createElement('div');
-    filterSec.className = 'cmd-section';
-    var filterTitle = document.createElement('div');
-    filterTitle.className = 'cmd-section-title';
-    filterTitle.textContent = 'FILTRES';
-    filterSec.appendChild(filterTitle);
-
-    // Category pills
-    var pillsDiv = document.createElement('div');
-    pillsDiv.className = 'filter-pills';
-
-    var allPill = document.createElement('button');
-    allPill.className = 'filter-pill' + (!secuFilter ? ' active' : '');
-    allPill.textContent = 'Tous';
-    if (!secuFilter) allPill.style.color = '#c0392b';
-    allPill.addEventListener('click', function() {
-      secuFilter = null;
-      geoLayer.setStyle(getStyle);
-      document.getElementById('cmd-content').textContent = '';
-      renderCmdSecurite();
-      updateBottomBar();
-    });
-    pillsDiv.appendChild(allPill);
-
-    var catKeys = [];
-    for (var ck in DELINQ_LABELS) catKeys.push(ck);
-    catKeys.forEach(function(key) {
-      var pill = document.createElement('button');
-      pill.className = 'filter-pill' + (secuFilter === key ? ' active' : '');
-      pill.textContent = DELINQ_LABELS[key];
-      if (secuFilter === key) pill.style.color = '#c0392b';
-      pill.addEventListener('click', function() {
-        secuFilter = key;
-        geoLayer.setStyle(getStyle);
-        document.getElementById('cmd-content').textContent = '';
-        renderCmdSecurite();
-        updateBottomBar();
-      });
-      pillsDiv.appendChild(pill);
-    });
-    filterSec.appendChild(pillsDiv);
-
-    // Ratio min slider
-    var row1 = document.createElement('div');
-    row1.className = 'filter-row';
-    row1.style.marginTop = '8px';
-    var lbl1 = document.createElement('span');
-    lbl1.style.color = '#8b8f98';
-    lbl1.textContent = 'Ratio min :';
-    row1.appendChild(lbl1);
-    var sl1 = document.createElement('input');
-    sl1.type = 'range';
-    sl1.min = '0';
-    sl1.max = '500';
-    sl1.step = '10';
-    sl1.value = secuFilters.ratioMin.toString();
-    var sv1 = document.createElement('span');
-    sv1.className = 'slider-value';
-    sv1.textContent = secuFilters.ratioMin.toString();
-    var secuSliderTimer = null;
-    sl1.addEventListener('input', function() {
-      secuFilters.ratioMin = parseInt(this.value, 10);
-      sv1.textContent = secuFilters.ratioMin.toString();
-      if (secuSliderTimer) clearTimeout(secuSliderTimer);
-      secuSliderTimer = setTimeout(function() {
-        geoLayer.setStyle(getStyle);
-        renderSecuStats();
-        updateBottomBar();
-      }, 50);
-    });
-    row1.appendChild(sl1);
-    row1.appendChild(sv1);
-    filterSec.appendChild(row1);
-
-    // Data only checkbox
-    var row2 = document.createElement('div');
-    row2.className = 'filter-row';
-    var lbl2 = document.createElement('label');
-    var cb2 = document.createElement('input');
-    cb2.type = 'checkbox';
-    cb2.checked = secuFilters.dataOnly;
-    cb2.addEventListener('change', function() {
-      secuFilters.dataOnly = this.checked;
-      geoLayer.setStyle(getStyle);
-      renderSecuStats();
-      updateBottomBar();
-    });
-    lbl2.appendChild(cb2);
-    lbl2.appendChild(document.createTextNode(' Donnees uniquement'));
-    row2.appendChild(lbl2);
-    filterSec.appendChild(row2);
-
-    container.appendChild(filterSec);
-
-    // Stats wrapper
-    var statsWrap = document.createElement('div');
-    statsWrap.id = 'secu-stats-wrap';
-    container.appendChild(statsWrap);
-    renderSecuStats();
-
-    // Legend
-    var legSec = document.createElement('div');
-    legSec.className = 'cmd-section';
-    var legTitle = document.createElement('div');
-    legTitle.className = 'cmd-section-title';
-    legTitle.textContent = 'LEGENDE';
-    legSec.appendChild(legTitle);
-
-    SECU_COLORS.forEach(function(sc, idx) {
-      var next = SECU_COLORS[idx + 1];
-      var row = document.createElement('div');
-      row.className = 'legend-row';
-      var swatch = document.createElement('div');
-      swatch.className = 'legend-swatch';
-      swatch.style.background = sc.color;
-      row.appendChild(swatch);
-      var txt = document.createElement('span');
-      txt.textContent = next ? (sc.threshold + ' - ' + (next.threshold - 1) + ' /10k') : (sc.threshold + '+ /10k');
-      row.appendChild(txt);
-      legSec.appendChild(row);
-    });
-
-    var ndRow = document.createElement('div');
-    ndRow.className = 'legend-row';
-    var ndSwatch = document.createElement('div');
-    ndSwatch.className = 'legend-swatch';
-    ndSwatch.style.background = '#2a2a3e';
-    ndSwatch.style.border = '1px dashed #555';
-    ndRow.appendChild(ndSwatch);
-    var ndTxt = document.createElement('span');
-    ndTxt.textContent = 'Pas de donnees';
-    ndRow.appendChild(ndTxt);
-    legSec.appendChild(ndRow);
-
-    container.appendChild(legSec);
-
-    // Source note
-    var srcSec = document.createElement('div');
-    srcSec.className = 'cmd-section';
-    var srcNote = document.createElement('div');
-    srcNote.style.fontSize = '11px';
-    srcNote.style.color = '#555';
-    srcNote.textContent = 'Delinquance : Min. Interieur 2024 | ~9 400 communes (seuil de diffusion)';
-    srcSec.appendChild(srcNote);
-    container.appendChild(srcSec);
-  }
-
-  function renderSecuStats() {
-    var wrap = document.getElementById('secu-stats-wrap');
-    if (!wrap) return;
-    wrap.textContent = '';
-
-    var famStats = {};
-    FAMILLES.forEach(function(f) {
-      if (f.key === 'Non class\u00e9') return;
-      famStats[f.key] = { count: 0, totalRatio: 0 };
-    });
-
-    for (var code in delinq) {
-      var d = delinq[code];
-      var m = maires[code];
-      if (!m || !d) continue;
-      if (m.f === 'Non class\u00e9') continue;
-      var ratio = getSecuRatio(code);
-      if (ratio === null || ratio < secuFilters.ratioMin) continue;
-      if (famStats[m.f]) {
-        famStats[m.f].count++;
-        famStats[m.f].totalRatio += ratio;
-      }
-    }
-
-    var statsSec = document.createElement('div');
-    statsSec.className = 'cmd-section';
-    var statsTitle = document.createElement('div');
-    statsTitle.className = 'cmd-section-title';
-    statsTitle.textContent = 'PAR FAMILLE POLITIQUE';
-    statsSec.appendChild(statsTitle);
-
-    var table = document.createElement('table');
-    table.style.width = '100%';
-    table.style.borderCollapse = 'collapse';
-    table.style.fontSize = '12px';
-
-    var thead = document.createElement('thead');
-    var headRow = document.createElement('tr');
-    ['Famille', 'Communes', 'Moy. ratio'].forEach(function(h) {
-      var th = document.createElement('th');
-      th.textContent = h;
-      th.style.padding = '4px 6px';
-      th.style.textAlign = 'left';
-      th.style.borderBottom = '1px solid rgba(255,255,255,0.06)';
-      th.style.color = '#555';
-      th.style.fontWeight = '600';
-      th.style.fontSize = '10px';
-      th.style.textTransform = 'uppercase';
-      th.style.letterSpacing = '0.5px';
-      headRow.appendChild(th);
-    });
-    thead.appendChild(headRow);
-    table.appendChild(thead);
-
-    var tbody = document.createElement('tbody');
-
-    // "Tous" row to clear activeFilter
-    var trAll = document.createElement('tr');
-    trAll.style.cursor = 'pointer';
-    if (!activeFilter) trAll.style.background = 'rgba(255,255,255,0.04)';
-    trAll.addEventListener('click', function() {
-      activeFilter = null;
-      updateFilter();
-      document.getElementById('cmd-content').textContent = '';
-      renderCmdSecurite();
-      updateBottomBar();
-    });
-    var tdAll1 = document.createElement('td');
-    tdAll1.style.padding = '4px 6px';
-    tdAll1.style.borderBottom = '1px solid rgba(255,255,255,0.04)';
-    tdAll1.style.color = activeFilter ? '#8b8f98' : '#e2e4e9';
-    tdAll1.style.fontWeight = activeFilter ? '400' : '600';
-    tdAll1.textContent = 'Toutes';
-    var tdAll2 = document.createElement('td');
-    tdAll2.style.padding = '4px 6px';
-    tdAll2.style.borderBottom = '1px solid rgba(255,255,255,0.04)';
-    tdAll2.style.color = '#8b8f98';
-    var allCount = 0, allSum = 0;
-    for (var fk in famStats) { allCount += famStats[fk].count; allSum += famStats[fk].totalRatio; }
-    tdAll2.textContent = allCount.toString();
-    var tdAll3 = document.createElement('td');
-    tdAll3.style.padding = '4px 6px';
-    tdAll3.style.borderBottom = '1px solid rgba(255,255,255,0.04)';
-    tdAll3.style.color = '#e2e4e9';
-    tdAll3.style.fontWeight = '500';
-    tdAll3.textContent = allCount ? (allSum / allCount).toFixed(1) : '-';
-    trAll.appendChild(tdAll1); trAll.appendChild(tdAll2); trAll.appendChild(tdAll3);
-    tbody.appendChild(trAll);
-
-    FAMILLES.forEach(function(fam) {
-      if (fam.key === 'Non class\u00e9') return;
-      var fs = famStats[fam.key];
-      if (!fs || fs.count === 0) return;
-      var avg = (fs.totalRatio / fs.count).toFixed(1);
-
-      var tr = document.createElement('tr');
-      tr.style.cursor = 'pointer';
-      if (activeFilter === fam.key) tr.style.background = 'rgba(255,255,255,0.04)';
-      tr.addEventListener('click', function() {
-        activeFilter = (activeFilter === fam.key) ? null : fam.key;
-        updateFilter();
-        document.getElementById('cmd-content').textContent = '';
-        renderCmdSecurite();
-        updateBottomBar();
-      });
-
-      var td1 = document.createElement('td');
-      td1.style.padding = '4px 6px';
-      td1.style.borderBottom = '1px solid rgba(255,255,255,0.04)';
-      td1.style.color = '#8b8f98';
-      var swatch = document.createElement('span');
-      swatch.style.display = 'inline-block';
-      swatch.style.width = '8px';
-      swatch.style.height = '8px';
-      swatch.style.borderRadius = '2px';
-      swatch.style.background = fam.color;
-      swatch.style.marginRight = '6px';
-      td1.appendChild(swatch);
-      td1.appendChild(document.createTextNode(fam.label));
-
-      var td2 = document.createElement('td');
-      td2.style.padding = '4px 6px';
-      td2.style.borderBottom = '1px solid rgba(255,255,255,0.04)';
-      td2.style.color = '#8b8f98';
-      td2.textContent = fs.count.toString();
-
-      var td3 = document.createElement('td');
-      td3.style.padding = '4px 6px';
-      td3.style.borderBottom = '1px solid rgba(255,255,255,0.04)';
-      td3.style.color = '#e2e4e9';
-      td3.style.fontWeight = '500';
-      td3.textContent = avg;
-
-      tr.appendChild(td1);
-      tr.appendChild(td2);
-      tr.appendChild(td3);
-      tbody.appendChild(tr);
-    });
-
-    table.appendChild(tbody);
-    statsSec.appendChild(table);
-    wrap.appendChild(statsSec);
-  }
-
-  // --- renderMethodo ---
-  function renderMethodo() {
-    var mc = document.getElementById('methodo-content');
-    mc.textContent = '';
-
-    function h3(text) {
-      var el = document.createElement('h3');
-      el.textContent = text;
-      mc.appendChild(el);
-      return el;
-    }
-    function p(text) {
-      var el = document.createElement('p');
-      el.textContent = text;
-      mc.appendChild(el);
-      return el;
-    }
-    function makeTable(headers, rows) {
-      var table = document.createElement('table');
-      var thead = document.createElement('thead');
-      var headRow = document.createElement('tr');
-      headers.forEach(function(h) {
-        var th = document.createElement('th');
-        th.textContent = h;
-        headRow.appendChild(th);
-      });
-      thead.appendChild(headRow);
-      table.appendChild(thead);
-      var tbody = document.createElement('tbody');
-      rows.forEach(function(row) {
-        var tr = document.createElement('tr');
-        row.forEach(function(cell) {
-          var td = document.createElement('td');
-          if (typeof cell === 'object' && cell.html) {
-            td.appendChild(cell.html);
-          } else {
-            td.textContent = cell;
-          }
-          tr.appendChild(td);
-        });
-        tbody.appendChild(tr);
-      });
-      table.appendChild(tbody);
-      mc.appendChild(table);
-    }
-    function freshSpan(text, cls) {
-      var span = document.createElement('span');
-      span.className = cls;
-      span.textContent = text;
-      return { html: span };
-    }
-
-    h3('Vue d\'ensemble');
-    p('34 844 communes de France metropolitaine et d\'outre-mer, 4 modes de visualisation.');
-    makeTable(
-      ['Mode', 'Donnees', 'Ce qu\'il montre'],
-      [
-        ['Prospection', 'prospection.json', 'Score composite de potentiel videoverbalisation'],
-        ['Politique', 'maires.json', 'Couleur politique du maire (municipales 2020)'],
-        ['Surveillance', 'surveillance.json', 'Densite de police municipale (agents / 10k hab.)'],
-        ['Securite', 'delinquance.json', 'Taux de delinquance enregistree / 10k hab.']
-      ]
-    );
-
-    h3('Sources');
-    makeTable(
-      ['Donnee', 'Source', 'Annee', 'Couverture'],
-      [
-        ['Nuances politiques', 'Min. Interieur', '2020', '2 693 communes (7,7%)'],
-        ['Effectifs PM', 'Min. Interieur', '2024', '4 164 communes'],
-        ['Stationnement payant', 'GART / Cerema', '2019', '226 communes'],
-        ['Videoverbalisation', 'video-verbalisation.fr', '2025', '586 communes'],
-        ['Accidents routiers', 'ONISR (BAAC)', '2023-2024', '16 064 communes'],
-        ['Population', 'INSEE', '2021', '34 844 communes'],
-        ['Delinquance', 'Min. Interieur', '2024', '~9 400 communes'],
-        ['QPV', 'ANCT', '2024', '843 communes'],
-        ['Comptes communes', 'DGFiP', '2022', '~35 000 communes'],
-        ['Revenus', 'Filosofi / INSEE', '2021', '~31 000 communes']
-      ]
-    );
-
-    h3('Mode securite');
-    p('Visualise le taux de delinquance enregistree pour ~9 400 communes (donnees SSMSI, Min. Interieur, 2024). ' +
-      'Les communes en dessous du seuil de diffusion (~2 000 hab.) ne sont pas couvertes. ' +
-      'Filtrage par categorie de delinquance et croisement par famille politique possibles.');
-
-    h3('Score de prospection');
-    p('Moyenne ponderee de 6 signaux normalises (0-1), ramenee sur 100. Poids ajustables par l\'utilisateur.');
-    makeTable(
-      ['Signal', 'Poids', 'Description'],
-      [
-        ['Stationnement payant', '30%', 'Commune avec stationnement payant = besoin de verbalisation'],
-        ['Taille commune', '25%', 'Gaussienne log centree 30k hab. (cible ideale 5k-100k)'],
-        ['Effectif PM', '20%', 'Ratio agents / population (plus d\'agents = plus de moyens)'],
-        ['Accidents routiers', '15%', 'Taux d\'accidents corporels / 10k hab.'],
-        ['Croissance PM', '10%', 'Hausse des effectifs ponderee par le volume'],
-        ['Capacite budgetaire', '0%', 'DGF/hab. normalisee (DGFiP 2022, poids par defaut 0)']
-      ]
-    );
-
-    h3('Biais connus');
-    var ol = document.createElement('ol');
-    [
-      'Biais en faveur des communes "moyennes" (signal taille = 25% du poids)',
-      'Sous-representation du stationnement payant (226 sur ~800+ reelles, donnee la plus ancienne ~7 ans)',
-      'Ratio PM plafonne a 50/10k (ecrase les differences entre communes tres dotees)',
-      'Accidents corporels uniquement (exclut materiels et infractions sans accident)',
-      'Delinquance : donnees masquees pour les petites communes (seuil de diffusion SSMSI)',
-      'Delinquance : faits enregistres \u2260 faits commis (chiffre noir variable selon les categories)',
-      'Taux de pauvrete partiel : ~4 350 communes seulement (secret statistique Filosofi 2021)',
-      'Paris/Lyon/Marseille : certaines donnees absentes (probleme d\'arrondissements)'
-    ].forEach(function(text) {
-      var li = document.createElement('li');
-      li.textContent = text;
-      ol.appendChild(li);
-    });
-    mc.appendChild(ol);
-
-    h3('Fraicheur des donnees');
-    makeTable(
-      ['Donnee', 'Annee', 'Etat'],
-      [
-        ['Videoverbalisation', '2025', freshSpan('~1 an', 'freshness-green')],
-        ['PM courant', '2024', freshSpan('~2 ans', 'freshness-green')],
-        ['PM historique', '2019-2024', freshSpan('a jour', 'freshness-green')],
-        ['Accidents', '2023-2024', freshSpan('~2 ans', 'freshness-green')],
-        ['Delinquance', '2024', freshSpan('~2 ans', 'freshness-green')],
-        ['QPV', '2024', freshSpan('~2 ans', 'freshness-green')],
-        ['Comptes communes', '2022', freshSpan('~4 ans', 'freshness-yellow')],
-        ['Population INSEE', '2021', freshSpan('~5 ans', 'freshness-yellow')],
-        ['Revenus medians', '2021', freshSpan('~5 ans', 'freshness-yellow')],
-        ['Nuances politiques', '2020', freshSpan('~6 ans', 'freshness-orange')],
-        ['Stationnement payant', '2019', freshSpan('~7 ans', 'freshness-red')]
-      ]
-    );
-
-    h3('Donnees absentes');
-    var ul = document.createElement('ul');
-    [
-      'Police intercommunale (mutualisations depuis 2019, non prises en compte)',
-      'Radars et PV automatises (pas de dataset national open data)',
-      'Budget "securite" detaille (DGFiP integre mais sans decoupage fonctionnel securite)'
-    ].forEach(function(text) {
-      var li = document.createElement('li');
-      li.textContent = text;
-      ul.appendChild(li);
-    });
-    mc.appendChild(ul);
-  }
-
-  // --- updateBottomBar ---
-  function updateBottomBar() {
-    var el = document.getElementById('bottom-stats');
-    if (!el) return;
-
-    if (currentMode === 'prospection') {
-      var filtered = 0;
-      var statPayantSansVV = 0;
-      var totalScore = 0;
-      var scored = 0;
-      for (var code in prosp) {
-        if (!passesProspFilters(code)) continue;
-        filtered++;
-        var pItem = prosp[code];
-        if (pItem.stat_payant && !pItem.videoverb) statPayantSansVV++;
-        var sc = computeProspScore(code);
-        if (sc !== null) { totalScore += sc; scored++; }
-      }
-      var avgScore = scored > 0 ? (totalScore / scored).toFixed(1) : '0';
-      el.textContent = filtered.toLocaleString('fr') + ' communes filtrees | ' +
-        statPayantSansVV + ' stat. payant sans VV | Score moyen : ' + avgScore;
-    } else if (currentMode === 'politique') {
-      var withNuance = 0;
-      var parts = [];
-      var fcLocal = {};
-      FAMILLES.forEach(function(f) { fcLocal[f.key] = 0; });
-      for (var code in maires) {
-        if (maires[code].f !== 'Non class\u00e9') withNuance++;
-        if (fcLocal[maires[code].f] !== undefined) fcLocal[maires[code].f]++;
-      }
-      FAMILLES.forEach(function(f) {
-        if (f.key !== 'Non class\u00e9' && fcLocal[f.key] > 0) {
-          parts.push(f.label + ' : ' + fcLocal[f.key]);
-        }
-      });
-      el.textContent = withNuance.toLocaleString('fr') + ' communes avec nuance | ' + parts.join(' | ');
-    } else if (currentMode === 'securite') {
-      var secWithData = 0;
-      var secTotalRatio = 0;
-      var secRatioCount = 0;
-      for (var code in delinq) {
-        if (activeFilter) {
-          var secM = maires[code];
-          if (!secM || secM.f !== activeFilter) continue;
-        }
-        secWithData++;
-        var secR = getSecuRatio(code);
-        if (secR !== null && secR >= secuFilters.ratioMin) { secTotalRatio += secR; secRatioCount++; }
-      }
-      var secAvg = secRatioCount > 0 ? (secTotalRatio / secRatioCount).toFixed(1) : '0';
-      var secCatLabel = secuFilter ? (DELINQ_LABELS[secuFilter] || secuFilter) : 'Tous';
-      el.textContent = secWithData.toLocaleString('fr') + ' communes avec donnees | Ratio moyen : ' + secAvg + ' /10k | ' + secCatLabel;
-    } else {
-      var withData = 0;
-      var totalRatio = 0;
-      var ratioCount = 0;
-      for (var code in surv) {
-        if (activeFilter) {
-          var survM = maires[code];
-          if (!survM || survM.f !== activeFilter) continue;
-        }
-        withData++;
-        if (surv[code].r) { totalRatio += surv[code].r; ratioCount++; }
-      }
-      var avgRatio = ratioCount > 0 ? (totalRatio / ratioCount).toFixed(1) : '0';
-      el.textContent = withData.toLocaleString('fr') + ' communes avec donnees | Ratio moyen : ' + avgRatio + ' /10k';
-    }
-  }
-
-  // --- Methodology drawer open/close ---
-  var methodoOverlay = document.getElementById('methodo-overlay');
-  var methodoDrawer = document.getElementById('methodo-drawer');
-  var btnMethodo = document.getElementById('btn-methodo');
-
-  function toggleMethodo() {
-    var isOpen = methodoDrawer.classList.contains('open');
-    if (isOpen) {
-      methodoDrawer.classList.remove('open');
-      methodoOverlay.classList.remove('open');
-    } else {
-      methodoDrawer.classList.add('open');
-      methodoOverlay.classList.add('open');
-    }
-  }
-
-  btnMethodo.addEventListener('click', toggleMethodo);
-  methodoOverlay.addEventListener('click', toggleMethodo);
-  document.querySelector('.methodo-close button').addEventListener('click', toggleMethodo);
-
   // --- Search bar ---
   var searchInput = document.getElementById('search-input');
   var searchResults = document.getElementById('search-results');
   var searchIndex = [];
   var layerByCode = {};
 
-  // Build search index from maires data
-  var searchIndexedCodes = {};
-  for (var code in maires) {
-    searchIndex.push({ code: code, name: maires[code].n, nameNorm: normalizeSearch(maires[code].n), color: maires[code].cl });
-    searchIndexedCodes[code] = true;
+  // Build search index from candidats data
+  // NOTE: Task 10 will properly update this; for now use candidats minimally
+  for (var code in candidats) {
+    var c = candidats[code];
+    searchIndex.push({ code: code, name: c.n || code, nameNorm: normalizeSearch(c.n || code), color: FAMILLE_COLOR[c.f] || '#666' });
   }
 
   // Build layer lookup for quick access
@@ -2746,19 +483,6 @@ input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border-radius
     var c = layer.feature.properties.codgeo;
     if (c) layerByCode[c] = layer;
   });
-
-  // Add communes from other datasets missing from maires
-  var extraSources = [surv, prosp, delinq];
-  for (var si = 0; si < extraSources.length; si++) {
-    var src = extraSources[si];
-    for (var xCode in src) {
-      if (searchIndexedCodes[xCode]) continue;
-      searchIndexedCodes[xCode] = true;
-      var xName = xCode; // fallback: use INSEE code as name
-      searchIndex.push({ code: xCode, name: xName, nameNorm: normalizeSearch(xName), color: '#666' });
-    }
-  }
-  searchIndexedCodes = null;
 
   var searchActiveIdx = -1;
 
@@ -2885,8 +609,7 @@ input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border-radius
   document.getElementById('loading').style.display = 'none';
 
   // Render initial panels
-  renderCmdProspection();
-  renderMethodo();
+  renderCmdPolitique();
   updateBottomBar();
 
   // Restore state from URL
