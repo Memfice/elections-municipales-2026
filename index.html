@@ -292,15 +292,44 @@ input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border-radius
     };
   }
 
-  // --- Style STUB functions (one per mode) ---
-  function getStylePolitique(feature, code, c) { return STYLE_NO_DATA; }
+  // --- Pre-allocated style: Non classé ---
+  var STYLE_NON_CLASSE = { fillColor: '#CCCCCC', fillOpacity: 0.5, weight: 0.2, color: '#222', opacity: 0.5, dashArray: null };
+
+  // --- Helpers: Mode Politique ---
+  function getLeadingFamille(c) {
+    if (!c || !c.listes || c.listes.length === 0) return null;
+    // Priority: sortant's famille if exists
+    for (var i = 0; i < c.listes.length; i++) {
+      if (c.listes[i].is_sortant && c.listes[i].famille) return c.listes[i].famille;
+    }
+    // Else: first candidate with a famille by panneau order (listes already sorted by panneau)
+    for (var i = 0; i < c.listes.length; i++) {
+      if (c.listes[i].famille) return c.listes[i].famille;
+    }
+    return null;
+  }
+
+  // --- Style functions (one per mode) ---
+  function getStylePolitique(feature, code, c) {
+    var famille = getLeadingFamille(c);
+    if (famille === null) {
+      if (activeFilter && activeFilter !== 'Non class\u00e9') return STYLE_FILTERED;
+      return STYLE_NON_CLASSE;
+    }
+    if (activeFilter && activeFilter !== famille) return STYLE_FILTERED;
+    var color = FAMILLE_COLOR[famille] || '#CCCCCC';
+    return { fillColor: color, fillOpacity: 0.7, weight: 0.2, color: '#222', opacity: 0.5, dashArray: null };
+  }
   function getStyleSortants(feature, code, c) { return STYLE_NO_DATA; }
   function getStyleThematique(feature, code, c) { return STYLE_NO_DATA; }
   function getStyleCompetitivite(feature, code, c) { return STYLE_NO_DATA; }
   function getStyleCouverture(feature, code, c) { return STYLE_NO_DATA; }
 
-  // --- Tooltip STUB functions (one per mode) ---
-  function getTooltipPolitique(code, c) { return { name: c.n, metric: '' }; }
+  // --- Tooltip functions (one per mode) ---
+  function getTooltipPolitique(code, c) {
+    var famille = getLeadingFamille(c);
+    return { name: c.n, metric: famille || 'Non class\u00e9' };
+  }
   function getTooltipSortants(code, c) { return { name: c.n, metric: '' }; }
   function getTooltipThematique(code, c) { return { name: c.n, metric: '' }; }
   function getTooltipCompetitivite(code, c) { return { name: c.n, metric: '' }; }
@@ -401,16 +430,117 @@ input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border-radius
     geoLayer.setStyle(getStyle);
   }
 
-  // --- renderCmd STUB functions (one per mode) ---
-  function renderCmdPolitique() { document.getElementById('cmd-content').textContent = 'Mode Politique (TODO)'; }
+  // --- renderCmd functions (one per mode) ---
+  function renderCmdPolitique() {
+    // Count communes per famille
+    var counts = {};
+    var totalNonClasse = 0;
+    FAMILLES.forEach(function(f) { counts[f.key] = 0; });
+    for (var code in candidats) {
+      var fam = getLeadingFamille(candidats[code]);
+      if (fam === null) { totalNonClasse++; }
+      else if (counts[fam] !== undefined) { counts[fam]++; }
+      else { counts[fam] = 1; }
+    }
+
+    var container = document.getElementById('cmd-content');
+    container.textContent = '';
+
+    var section = document.createElement('div');
+    section.className = 'cmd-section';
+
+    var title = document.createElement('div');
+    title.className = 'cmd-section-title';
+    title.textContent = 'Famille politique';
+    section.appendChild(title);
+
+    var pills = document.createElement('div');
+    pills.className = 'filter-pills';
+
+    // "Tous" pill
+    var allPill = document.createElement('button');
+    allPill.className = 'filter-pill' + (activeFilter === null ? ' active' : '');
+    allPill.textContent = 'Tous';
+    if (activeFilter === null) {
+      allPill.style.borderColor = '#4a90d9';
+      allPill.style.color = '#fff';
+    }
+    allPill.addEventListener('click', function() {
+      activeFilter = null;
+      renderCmdPolitique();
+      geoLayer.setStyle(getStyle);
+      updateURL();
+      updateBottomBar();
+    });
+    pills.appendChild(allPill);
+
+    // One pill per FAMILLES entry
+    FAMILLES.forEach(function(f) {
+      var count = f.key === 'Non class\u00e9' ? totalNonClasse : (counts[f.key] || 0);
+      var pill = document.createElement('button');
+      pill.className = 'filter-pill' + (activeFilter === f.key ? ' active' : '');
+
+      var swatch = document.createElement('span');
+      swatch.style.display = 'inline-block';
+      swatch.style.width = '8px';
+      swatch.style.height = '8px';
+      swatch.style.borderRadius = '2px';
+      swatch.style.marginRight = '4px';
+      swatch.style.background = f.color;
+      pill.appendChild(swatch);
+      pill.appendChild(document.createTextNode(f.label + ' (' + count + ')'));
+
+      if (activeFilter === f.key) {
+        pill.style.borderColor = f.color;
+        pill.style.color = '#fff';
+      }
+
+      pill.addEventListener('click', (function(key) {
+        return function() {
+          activeFilter = (activeFilter === key) ? null : key;
+          renderCmdPolitique();
+          geoLayer.setStyle(getStyle);
+          updateURL();
+          updateBottomBar();
+        };
+      })(f.key));
+      pills.appendChild(pill);
+    });
+
+    section.appendChild(pills);
+    container.appendChild(section);
+  }
   function renderCmdSortants() { document.getElementById('cmd-content').textContent = 'Mode Sortants (TODO)'; }
   function renderCmdThematique() { document.getElementById('cmd-content').textContent = 'Mode Th\u00e9matique (TODO)'; }
   function renderCmdCompetitivite() { document.getElementById('cmd-content').textContent = 'Mode Comp\u00e9titivit\u00e9 (TODO)'; }
   function renderCmdCouverture() { document.getElementById('cmd-content').textContent = 'Mode Couverture (TODO)'; }
 
-  // --- updateBottomBar (stub) ---
+  // --- updateBottomBar ---
   function updateBottomBar() {
-    document.getElementById('bottom-stats').textContent = Object.keys(candidats).length + ' communes';
+    var el = document.getElementById('bottom-stats');
+    if (currentMode === 'politique') {
+      var totalWithCandidats = 0;
+      var totalWithNuance = 0;
+      for (var code in candidats) {
+        totalWithCandidats++;
+        if (getLeadingFamille(candidats[code]) !== null) totalWithNuance++;
+      }
+      el.textContent = totalWithCandidats + ' communes avec candidats \u00b7 ' + totalWithNuance + ' avec nuance politique';
+    } else if (currentMode === 'sortants') {
+      var nbSortants = 0;
+      var nbChangements = 0;
+      var nbOuvertes = 0;
+      for (var code in candidats) {
+        var c = candidats[code];
+        var sortant = getSortantInfo(c);
+        if (!sortant) { nbOuvertes++; continue; }
+        nbSortants++;
+        if (sortant.famille && sortant.famille_2020 && sortant.famille !== sortant.famille_2020) nbChangements++;
+      }
+      el.textContent = nbSortants + ' sortants \u00b7 ' + nbChangements + ' changements de famille \u00b7 ' + nbOuvertes + ' communes ouvertes';
+    } else {
+      el.textContent = Object.keys(candidats).length + ' communes';
+    }
   }
 
   // --- Mode toggle ---
