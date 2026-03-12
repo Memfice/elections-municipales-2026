@@ -1,0 +1,8 @@
+.venv/
+data/pdfs/
+data/elections.duckdb
+data/elections.duckdb.wal
+data/*.csv
+data/*.txt
+__pycache__/
+*.pyc

@@ -1,0 +1,6 @@
+curl_cffi>=0.7
+aiofiles>=24.1
+duckdb>=1.1
+pymupdf>=1.24
+polars>=1.0
+tqdm>=4.66
