@@ -1,0 +1,10 @@
+{
+  "ecologie": ["écologi", "environnement", "climat", "biodiversité", "transition énergétique", "développement durable"],
+  "securite": ["sécurité", "police", "délinquance", "vidéo", "tranquillité", "prévention"],
+  "fiscalite": ["impôt", "taxe", "fiscali", "budget", "dette", "finances"],
+  "transport": ["transport", "mobilité", "vélo", "bus", "stationnement", "circulation"],
+  "logement": ["logement", "habitat", "HLM", "urbanis", "construction", "rénovation"],
+  "emploi": ["emploi", "entreprise", "économi", "commerc", "artisan", "attractivité"],
+  "education": ["école", "éducat", "scolaire", "périscolaire", "crèche", "jeunesse"],
+  "sante": ["santé", "médic", "hôpital", "désert médical", "EHPAD", "handicap"]
+}
