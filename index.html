@@ -431,7 +431,28 @@ input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border-radius
     return { fillColor: color, fillOpacity: 0.7, weight: 0.3, color: '#111', opacity: 0.5, dashArray: null };
   }
 
-  function getStyleCouverture(feature, code, c) { return STYLE_NO_DATA; }
+  // --- Mode 5: Couverture ---
+  var COUV_STYLES = {
+    text: { fillColor: '#4caf50', fillOpacity: 0.7, weight: 0.3, color: '#111', opacity: 0.5, dashArray: null },
+    pdf_no_text: { fillColor: '#ff9800', fillOpacity: 0.7, weight: 0.3, color: '#111', opacity: 0.5, dashArray: null },
+    no_pdf: { fillColor: '#f44336', fillOpacity: 0.5, weight: 0.3, color: '#111', opacity: 0.5, dashArray: null }
+  };
+  var COUV_LABELS = { text: 'Texte OK', pdf_no_text: 'PDF sans texte', no_pdf: 'Pas de PDF' };
+
+  function getCouvertureStatus(c) {
+    if (!c || !c.listes) return 'no_pdf';
+    for (var i = 0; i < c.listes.length; i++) {
+      if (c.listes[i].has_pf === true) return 'text';
+    }
+    for (var i = 0; i < c.listes.length; i++) {
+      if (c.listes[i].pdf_id) return 'pdf_no_text';
+    }
+    return 'no_pdf';
+  }
+
+  function getStyleCouverture(feature, code, c) {
+    return COUV_STYLES[getCouvertureStatus(c)];
+  }
 
   // --- Tooltip functions (one per mode) ---
   function getTooltipPolitique(code, c) {
@@ -453,7 +474,9 @@ input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border-radius
   function getTooltipCompetitivite(code, c) {
     return { name: c.n, metric: c.nb + ' liste' + (c.nb !== 1 ? 's' : '') };
   }
-  function getTooltipCouverture(code, c) { return { name: c.n, metric: '' }; }
+  function getTooltipCouverture(code, c) {
+    return { name: c.n, metric: COUV_LABELS[getCouvertureStatus(c)] };
+  }
 
   // --- Style dispatcher ---
   function getStyle(feature) {
@@ -887,7 +910,48 @@ input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border-radius
     container.appendChild(legendSection);
   }
 
-  function renderCmdCouverture() { document.getElementById('cmd-content').textContent = 'Mode Couverture (TODO)'; }
+  function renderCmdCouverture() {
+    var container = document.getElementById('cmd-content');
+    container.textContent = '';
+
+    // Count per status
+    var counts = { text: 0, pdf_no_text: 0, no_pdf: 0 };
+    for (var code in candidats) {
+      counts[getCouvertureStatus(candidats[code])]++;
+    }
+
+    // Legend + counts section
+    var section = document.createElement('div');
+    section.className = 'cmd-section';
+
+    var title = document.createElement('div');
+    title.className = 'cmd-section-title';
+    title.textContent = 'Couverture des professions de foi';
+    section.appendChild(title);
+
+    var legendEntries = [
+      { color: '#4caf50', key: 'text', label: 'Texte exploitable' },
+      { color: '#ff9800', key: 'pdf_no_text', label: 'PDF sans texte' },
+      { color: '#f44336', key: 'no_pdf', label: 'Pas de PDF' }
+    ];
+    legendEntries.forEach(function(entry) {
+      var row = document.createElement('div');
+      row.className = 'legend-row';
+      var swatch = document.createElement('div');
+      swatch.className = 'legend-swatch';
+      swatch.style.background = entry.color;
+      row.appendChild(swatch);
+      var lbl = document.createElement('span');
+      lbl.textContent = entry.label;
+      row.appendChild(lbl);
+      var countSpan = document.createElement('span');
+      countSpan.className = 'legend-count';
+      countSpan.textContent = counts[entry.key];
+      row.appendChild(countSpan);
+      section.appendChild(row);
+    });
+    container.appendChild(section);
+  }
 
   // --- updateBottomBar ---
   function updateBottomBar() {
@@ -941,6 +1005,15 @@ input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border-radius
         mediane = listeCounts.length % 2 !== 0 ? listeCounts[mid] : Math.round((listeCounts[mid - 1] + listeCounts[mid]) / 2);
       }
       el.textContent = nbDisplayed + ' communes affich\u00e9es \u00b7 M\u00e9diane : ' + mediane + ' listes';
+    } else if (currentMode === 'couverture') {
+      var ct = 0, cp = 0, cn = 0;
+      for (var code in candidats) {
+        var st = getCouvertureStatus(candidats[code]);
+        if (st === 'text') ct++;
+        else if (st === 'pdf_no_text') cp++;
+        else cn++;
+      }
+      el.textContent = ct + ' avec texte \u00b7 ' + cp + ' PDF sans texte \u00b7 ' + cn + ' sans PDF';
     } else {
       el.textContent = Object.keys(candidats).length + ' communes';
     }
