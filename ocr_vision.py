@@ -10,7 +10,7 @@ from pathlib import Path
 
 import anthropic
 import duckdb
-import fitz  # PyMuPDF
+import pymupdf
 from tqdm import tqdm
 
 DATA_DIR = Path(__file__).parent / "data"
@@ -23,7 +23,7 @@ MAX_CONCURRENT = 8
 
 def pdf_pages_to_images(pdf_path: Path, max_bytes: int = 4_500_000) -> list[str]:
     """Convertit chaque page d'un PDF en image PNG base64."""
-    doc = fitz.open(pdf_path)
+    doc = pymupdf.open(pdf_path)
     images = []
     for page in doc:
         for dpi in (150, 100, 72):

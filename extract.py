@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 import duckdb
-import fitz  # PyMuPDF
+import pymupdf
 from tqdm import tqdm
 
 DATA_DIR = Path(__file__).parent / "data"
@@ -17,7 +17,7 @@ DB_PATH = DATA_DIR / "elections.duckdb"
 
 def extract_text_from_pdf(pdf_path: Path) -> str:
     try:
-        doc = fitz.open(pdf_path)
+        doc = pymupdf.open(pdf_path)
         text = "\n".join(page.get_text() for page in doc)
         doc.close()
         return text.strip()

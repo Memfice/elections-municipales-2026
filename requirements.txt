@@ -5,3 +5,4 @@ pymupdf>=1.24
 polars>=1.0
 tqdm>=4.66
 anthropic>=0.40
+pyarrow>=20.0  # requis par duckdb pour lire un DataFrame polars (build_db.py, scrape.py)
